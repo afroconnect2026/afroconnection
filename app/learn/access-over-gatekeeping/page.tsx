@@ -6,6 +6,8 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  ChevronRight,
+  DollarSign,
   Globe2,
   Rocket,
   ShieldCheck,
@@ -25,6 +27,12 @@ const beneficiaries = [
   { key: 'companies', icon: Building2, color: 'from-purple-500 to-purple-600' },
 ]
 
+const relatedLinks = [
+  { key: 'memberTypes', href: '/learn/member-types', icon: Users },
+  { key: 'investmentStages', href: '/learn/investment-stages', icon: DollarSign },
+  { key: 'globalNetwork', href: '/learn/global-network', icon: Globe2 },
+]
+
 export default function AccessOverGatekeepingPage() {
   const { t } = useTranslation()
 
@@ -35,8 +43,21 @@ export default function AccessOverGatekeepingPage() {
     <div className="min-h-screen bg-gradient-to-br from-navy-900 via-navy-800 to-primary-900">
       <PublicNav />
 
+      {/* Breadcrumb */}
+      <div className="pt-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <nav className="flex items-center gap-2 text-sm text-gray-400">
+            <Link href="/" className="hover:text-white transition-colors">{t('breadcrumbs.home')}</Link>
+            <ChevronRight className="w-3 h-3" />
+            <Link href="/learn" className="hover:text-white transition-colors">{t('breadcrumbs.learn')}</Link>
+            <ChevronRight className="w-3 h-3" />
+            <span className="text-white font-medium">{t('learn.sections.accessOverGatekeeping')}</span>
+          </nav>
+        </div>
+      </div>
+
       {/* Hero */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="pt-8 pb-16 px-4 sm:px-6 lg:px-8">
         <motion.div
           className="max-w-4xl mx-auto text-center"
           initial={{ opacity: 0, y: 20 }}
@@ -145,6 +166,29 @@ export default function AccessOverGatekeepingPage() {
                 <p className="text-gray-300 text-sm leading-relaxed">{example}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Resources */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-xl font-display font-bold text-white mb-6">{t('learn.relatedResources')}</h2>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {relatedLinks.map((link) => {
+              const Icon = link.icon
+              return (
+                <Link
+                  key={link.key}
+                  href={link.href}
+                  className="group flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-5 hover:bg-white/10 hover:border-gold-500/40 transition-all"
+                >
+                  <Icon className="w-5 h-5 text-gold-500 shrink-0" />
+                  <span className="text-sm text-white font-medium group-hover:text-gold-100">{t(`learn.sections.${link.key}`)}</span>
+                  <ArrowRight className="w-4 h-4 text-gray-500 ml-auto group-hover:text-gold-500 group-hover:translate-x-1 transition-all" />
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

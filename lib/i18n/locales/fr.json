@@ -885,6 +885,15 @@
       "message": "Notre communauté grandit! Revenez bientôt pour des histoires inspirantes des membres d'AfroConnect.",
       "cta": "Soyez le premier à partager"
     },
+    "newsletter": {
+      "title": "Restez informé",
+      "subtitle": "Recevez les dernières histoires, perspectives et mises à jour de la plateforme directement dans votre boîte mail.",
+      "placeholder": "Entrez votre email",
+      "button": "S'abonner",
+      "privacy": "Pas de spam. Désabonnez-vous à tout moment."
+    },
+    "noResults": "Aucune histoire dans cette catégorie pour le moment. Revenez bientôt !",
+    "filterBy": "Filtrer par catégorie",
     "form": {
       "title": "Partagez votre histoire",
       "titlePlaceholder": "Donnez un titre à votre histoire...",
@@ -929,7 +938,31 @@
     },
     "requestService": "Demander le service",
     "comingSoon": "Bientôt disponible",
-    "learnMore": "En savoir plus"
+    "learnMore": "En savoir plus",
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "step1": {
+        "title": "Dites-nous ce dont vous avez besoin",
+        "description": "Soumettez une demande de service décrivant vos objectifs et le soutien que vous recherchez."
+      },
+      "step2": {
+        "title": "Trouvez un expert",
+        "description": "Nous vous mettons en contact avec un professionnel vérifié spécialisé dans votre domaine et marché."
+      },
+      "step3": {
+        "title": "Recevez votre livrable",
+        "description": "Obtenez un travail professionnel dans les délais convenus, avec un support de révision."
+      }
+    },
+    "trust": {
+      "title": "Pourquoi choisir les services AfroConnect",
+      "points": [
+        "Professionnels vérifiés avec une expertise approfondie des marchés africains",
+        "Tarification transparente sans frais cachés",
+        "Garantie de satisfaction sur tous les livrables",
+        "Support bilingue en anglais et en français"
+      ]
+    }
   },
 
   "learn": {
@@ -945,7 +978,23 @@
     },
     "featured": "En vedette",
     "readMore": "Lire la suite",
-    "exploreAll": "Explorer toutes les ressources"
+    "exploreAll": "Explorer toutes les ressources",
+    "backToLearn": "Retour à Apprendre",
+    "descriptions": {
+      "memberTypes": "Comprenez les quatre catégories de membres et comment chacune bénéficie de la plateforme.",
+      "investmentStages": "Du pré-amorçage à la série B+ — apprenez ce que les investisseurs attendent à chaque étape.",
+      "globalNetwork": "Nos membres couvrent l'Afrique, l'Europe, l'Amérique du Nord, le Moyen-Orient et l'Asie-Pacifique.",
+      "accessOverGatekeeping": "Notre principe fondateur : un accès égal aux opportunités pour chaque membre vérifié.",
+      "trendingBusinesses": "Six secteurs en forte croissance où fondateurs et investisseurs construisent l'avenir.",
+      "economicDevelopments": "Accords commerciaux, démographie et tendances macro façonnant l'avenir du continent."
+    },
+    "stats": {
+      "guides": "Guides éducatifs",
+      "memberCategories": "Catégories de membres",
+      "regions": "Régions mondiales",
+      "sectors": "Secteurs de croissance"
+    },
+    "relatedResources": "Ressources connexes"
   },
 
   "memberTypes": {
@@ -1158,7 +1207,24 @@
     "spotsAvailable": "places disponibles",
     "duration": "Durée",
     "level": "Niveau",
-    "format": "Format"
+    "format": "Format",
+    "meta": {
+      "online": "En ligne",
+      "workshop": "Atelier",
+      "mentorship": "Mentorat 1-à-1",
+      "selfPaced": "Auto-formation",
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé",
+      "weeks": "semaines",
+      "hours": "heures"
+    },
+    "stats": {
+      "programs": "Programmes de formation",
+      "categories": "Catégories de compétences",
+      "formats": "Formats d'apprentissage",
+      "languages": "Langues"
+    }
   },
 
   "aiAssistant": {
@@ -1198,7 +1264,32 @@
       "button": "Rejoindre la liste d'attente"
     },
     "comingSoon": "Bientôt disponible",
-    "beta": "Bêta"
+    "beta": "Bêta",
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "step1": {
+        "title": "Connectez votre entreprise",
+        "description": "Liez vos comptes professionnels et téléchargez vos documents en toute sécurité."
+      },
+      "step2": {
+        "title": "Automatisez l'administratif",
+        "description": "L'assistant gère la comptabilité, les reçus et les brouillons d'emails automatiquement."
+      },
+      "step3": {
+        "title": "Concentrez-vous sur la croissance",
+        "description": "Économisez des heures chaque semaine et redirigez votre énergie vers la croissance de votre entreprise."
+      }
+    },
+    "stats": {
+      "timeSaved": "Heures économisées par semaine",
+      "timeSavedValue": "10+",
+      "accuracy": "Taux de précision",
+      "accuracyValue": "99,2%",
+      "users": "Utilisateurs en accès anticipé",
+      "usersValue": "500+",
+      "satisfaction": "Taux de satisfaction",
+      "satisfactionValue": "97%"
+    }
   },
 
   "trendingBusinesses": {
@@ -1291,5 +1382,14 @@
     "realWorldExample": "Exemple concret",
     "programs": "Programmes",
     "step": "Étape"
+  },
+
+  "breadcrumbs": {
+    "home": "Accueil",
+    "learn": "Apprendre",
+    "blog": "Blog",
+    "services": "Services",
+    "training": "Formation",
+    "assistant": "Assistant"
   }
 }

@@ -885,6 +885,15 @@
       "message": "Our community is growing! Check back soon for inspiring stories from AfroConnect members.",
       "cta": "Be the first to share"
     },
+    "newsletter": {
+      "title": "Stay in the Loop",
+      "subtitle": "Get the latest stories, insights, and platform updates delivered to your inbox.",
+      "placeholder": "Enter your email",
+      "button": "Subscribe",
+      "privacy": "No spam. Unsubscribe anytime."
+    },
+    "noResults": "No stories in this category yet. Check back soon!",
+    "filterBy": "Filter by category",
     "form": {
       "title": "Share Your Story",
       "titlePlaceholder": "Give your story a title...",
@@ -929,7 +938,31 @@
     },
     "requestService": "Request Service",
     "comingSoon": "Coming Soon",
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "howItWorks": {
+      "title": "How It Works",
+      "step1": {
+        "title": "Tell Us What You Need",
+        "description": "Submit a service request describing your goals and the support you are looking for."
+      },
+      "step2": {
+        "title": "Get Matched with an Expert",
+        "description": "We connect you with a vetted professional who specialises in your area and market."
+      },
+      "step3": {
+        "title": "Receive Your Deliverable",
+        "description": "Get professional work product within the agreed timeline, with revision support."
+      }
+    },
+    "trust": {
+      "title": "Why Choose AfroConnect Services",
+      "points": [
+        "Vetted professionals with deep African market expertise",
+        "Transparent pricing with no hidden fees",
+        "Satisfaction guarantee on all deliverables",
+        "Bilingual support in English and French"
+      ]
+    }
   },
 
   "learn": {
@@ -945,7 +978,23 @@
     },
     "featured": "Featured",
     "readMore": "Read More",
-    "exploreAll": "Explore All Resources"
+    "exploreAll": "Explore All Resources",
+    "backToLearn": "Back to Learn",
+    "descriptions": {
+      "memberTypes": "Understand the four distinct member categories and how each one benefits from the platform.",
+      "investmentStages": "From pre-seed to Series B+ — learn what investors expect at every funding stage.",
+      "globalNetwork": "Our members span Africa, Europe, North America, the Middle East and Asia-Pacific.",
+      "accessOverGatekeeping": "Our founding principle: equal access to opportunities for every verified member.",
+      "trendingBusinesses": "Six high-growth sectors where founders and investors are building the future right now.",
+      "economicDevelopments": "Trade agreements, demographics, and macro trends shaping the continent's future."
+    },
+    "stats": {
+      "guides": "Educational Guides",
+      "memberCategories": "Member Categories",
+      "regions": "Global Regions",
+      "sectors": "Growth Sectors"
+    },
+    "relatedResources": "Related Resources"
   },
 
   "memberTypes": {
@@ -1158,7 +1207,24 @@
     "spotsAvailable": "spots available",
     "duration": "Duration",
     "level": "Level",
-    "format": "Format"
+    "format": "Format",
+    "meta": {
+      "online": "Online",
+      "workshop": "Workshop",
+      "mentorship": "1-on-1 Mentorship",
+      "selfPaced": "Self-Paced",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "weeks": "weeks",
+      "hours": "hours"
+    },
+    "stats": {
+      "programs": "Training Programs",
+      "categories": "Skill Categories",
+      "formats": "Learning Formats",
+      "languages": "Languages"
+    }
   },
 
   "aiAssistant": {
@@ -1198,7 +1264,32 @@
       "button": "Join the Waitlist"
     },
     "comingSoon": "Coming Soon",
-    "beta": "Beta"
+    "beta": "Beta",
+    "howItWorks": {
+      "title": "How It Works",
+      "step1": {
+        "title": "Connect Your Business",
+        "description": "Link your business accounts and upload your documents securely."
+      },
+      "step2": {
+        "title": "Automate the Admin",
+        "description": "The assistant handles bookkeeping, receipts, and email drafts automatically."
+      },
+      "step3": {
+        "title": "Focus on Growth",
+        "description": "Save hours every week and redirect your energy to growing your business."
+      }
+    },
+    "stats": {
+      "timeSaved": "Hours Saved Weekly",
+      "timeSavedValue": "10+",
+      "accuracy": "Accuracy Rate",
+      "accuracyValue": "99.2%",
+      "users": "Early Access Users",
+      "usersValue": "500+",
+      "satisfaction": "Satisfaction Rate",
+      "satisfactionValue": "97%"
+    }
   },
 
   "trendingBusinesses": {
@@ -1291,5 +1382,14 @@
     "realWorldExample": "Real-World Example",
     "programs": "Programs",
     "step": "Step"
+  },
+
+  "breadcrumbs": {
+    "home": "Home",
+    "learn": "Learn",
+    "blog": "Blog",
+    "services": "Services",
+    "training": "Training",
+    "assistant": "Assistant"
   }
 }

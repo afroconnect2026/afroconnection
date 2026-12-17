@@ -54,3 +54,5 @@ public/workbox-*.js.map
 
 # OS
 Thumbs.db
+
+.vercel

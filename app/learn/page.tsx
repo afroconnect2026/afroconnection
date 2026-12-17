@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowRight,
   BookOpen,
+  ChevronRight,
   DollarSign,
   Globe2,
   GraduationCap,
@@ -57,6 +58,13 @@ const sections = [
   },
 ]
 
+const stats = [
+  { key: 'guides', value: '6' },
+  { key: 'memberCategories', value: '4' },
+  { key: 'regions', value: '4' },
+  { key: 'sectors', value: '6' },
+]
+
 export default function LearnPage() {
   const { t } = useTranslation()
 
@@ -64,8 +72,19 @@ export default function LearnPage() {
     <div className="min-h-screen bg-gradient-to-br from-navy-900 via-navy-800 to-primary-900">
       <PublicNav />
 
+      {/* Breadcrumb */}
+      <div className="pt-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <nav className="flex items-center gap-2 text-sm text-gray-400">
+            <Link href="/" className="hover:text-white transition-colors">{t('breadcrumbs.home')}</Link>
+            <ChevronRight className="w-3 h-3" />
+            <span className="text-white font-medium">{t('breadcrumbs.learn')}</span>
+          </nav>
+        </div>
+      </div>
+
       {/* Hero */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="pt-8 pb-16 px-4 sm:px-6 lg:px-8">
         <motion.div
           className="max-w-4xl mx-auto text-center"
           initial={{ opacity: 0, y: 20 }}
@@ -82,6 +101,28 @@ export default function LearnPage() {
             {t('learn.subtitle')}
           </p>
         </motion.div>
+      </section>
+
+      {/* Stats Banner */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-12">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            {stats.map((stat) => (
+              <div
+                key={stat.key}
+                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center"
+              >
+                <p className="text-3xl font-display font-bold text-gold-500 mb-1">{stat.value}</p>
+                <p className="text-xs text-gray-400 font-medium uppercase tracking-wider">{t(`learn.stats.${stat.key}`)}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
       </section>
 
       {/* Sections Grid */}
@@ -104,10 +145,13 @@ export default function LearnPage() {
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${section.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">
+                  <h3 className="text-xl font-bold text-white mb-2">
                     {t(`learn.sections.${section.key}`)}
                   </h3>
-                  <span className="mt-auto inline-flex items-center gap-2 text-gold-500 font-semibold text-sm group-hover:text-gold-400">
+                  <p className="text-sm text-gray-400 mb-4 leading-relaxed flex-1">
+                    {t(`learn.descriptions.${section.key}`)}
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-gold-500 font-semibold text-sm group-hover:text-gold-400">
                     {t('learn.readMore')}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>

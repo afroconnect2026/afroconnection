@@ -159,6 +159,6 @@ export function useLanguage() {
 
 // Convenience hook for just the translation function
 export function useTranslation() {
-  const { t } = useLanguage()
-  return { t }
+  const { t, language } = useLanguage()
+  return { t, locale: language }
 }

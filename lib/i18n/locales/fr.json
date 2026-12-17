@@ -42,7 +42,9 @@
     "logout": "Déconnexion",
     "home": "Accueil",
     "howItWorks": "Comment ça marche",
-    "about": "À propos"
+    "about": "À propos",
+    "learn": "Apprendre",
+    "blog": "Blog"
   },
 
   "home": {
@@ -82,8 +84,8 @@
         "description": "Ajoutez votre secteur, votre stade, la taille de votre ticket ou votre expertise. Plus vous êtes précis, plus vos correspondances sont ciblées."
       },
       "3": {
-        "title": "Obtenez des correspondances par IA",
-        "description": "Notre IA vous associe aux personnes dont les objectifs, le stade et la géographie correspondent aux vôtres — pas de démarchage à l'aveugle."
+        "title": "Obtenez des correspondances personnalisées",
+        "description": "Notre moteur de correspondance vous associe aux personnes dont les objectifs, le stade et la géographie correspondent aux vôtres — pas de démarchage à l'aveugle. Vos données restent privées et sécurisées."
       },
       "4": {
         "title": "Connectez-vous et discutez",
@@ -168,7 +170,7 @@
     "howItWorks": "Comment ça marche",
     "publicPreview": "Aperçu public",
     "events": "Événements",
-    "whatOurAIDoes": "Ce que fait notre IA",
+    "whatOurAIDoes": "Comment fonctionne la correspondance intelligente",
     "company": "Entreprise",
     "aboutAndTeam": "À propos et équipe",
     "support": "Support",
@@ -373,7 +375,12 @@
     "noMembers": "Aucun membre trouvé",
     "tryAdjusting": "Essayez d'ajuster votre recherche ou vos filtres",
     "viewProfile": "Voir le profil",
-    "noBio": "Aucune biographie fournie"
+    "noBio": "Aucune biographie fournie",
+    "introTitle": "Bienvenue dans le réseau AfroConnect",
+    "introDescription": "Parcourez les membres à travers l'Afrique et la diaspora. Utilisez les filtres pour trouver des entrepreneurs, investisseurs, professionnels ou entreprises correspondant à vos objectifs.",
+    "introMemberTypes": "Types de membres",
+    "introGlobalNetwork": "Notre réseau mondial",
+    "introLearnMore": "Apprendre et évoluer"
   },
 
   "connections": {
@@ -697,13 +704,14 @@
   },
 
   "ai": {
-    "smartMatch": "Correspondance intelligente IA",
+    "smartMatch": "Correspondance intelligente",
     "compatibility": "Analyse de compatibilité",
     "matchScore": "Score de compatibilité",
     "analyzing": "Analyse de la compatibilité...",
     "strongMatch": "Forte compatibilité",
     "moderateMatch": "Compatibilité modérée",
-    "weakMatch": "Faible compatibilité"
+    "weakMatch": "Faible compatibilité",
+    "privacyNote": "Vos informations personnelles sont protégées, en sécurité et sécurisées. Nous ne partageons jamais vos données sans votre consentement."
   },
 
   "about": {
@@ -836,11 +844,11 @@
 
   "aiExplained": {
     "badge": "Correspondance, expliquée",
-    "headline": "Ce que notre IA fait réellement pour vous",
-    "subheadline": "Pas de jargon. Trois tâches concrètes que le moteur de correspondance effectue chaque fois que vous utilisez AfroConnect.",
+    "headline": "Comment la correspondance intelligente fonctionne pour vous",
+    "subheadline": "Pas de jargon. Trois tâches concrètes que le moteur de correspondance effectue chaque fois que vous utilisez AfroConnect. Vos données restent privées et sécurisées.",
     "smartMatching": {
       "title": "Correspondance intelligente",
-      "example": "Notre IA met en relation les investisseurs fintech avec les fondateurs en Afrique qui lèvent des fonds de démarrage.",
+      "example": "Notre moteur de correspondance met en relation les investisseurs fintech avec les fondateurs en Afrique qui lèvent des fonds de démarrage.",
       "supporting": "Il lit le secteur, le stade, la taille du ticket et l'emplacement des deux côtés, de sorte qu'un investisseur écrivant des chèques de démarrage de 250 000 $ dans la fintech voit exactement ces fondateurs — pas un flux de tout le monde."
     },
     "profileOptimization": {
@@ -857,5 +865,431 @@
     "matchExamples": "Exemples illustratifs des correspondances que le moteur produit — chacune comporte un score et une raison.",
     "matchScore": "Score de correspondance",
     "matchWhy": "Pourquoi: "
+  },
+
+  "blog": {
+    "title": "Histoires et perspectives",
+    "subtitle": "Expériences réelles, histoires de succès et perspectives de la communauté AfroConnect",
+    "readMore": "Lire la suite",
+    "shareStory": "Partagez votre histoire",
+    "featured": "En vedette",
+    "categories": {
+      "all": "Toutes",
+      "successStories": "Histoires de succès",
+      "insights": "Perspectives",
+      "tips": "Conseils et astuces",
+      "news": "Actualités de la plateforme"
+    },
+    "empty": {
+      "title": "Histoires à venir",
+      "message": "Notre communauté grandit! Revenez bientôt pour des histoires inspirantes des membres d'AfroConnect.",
+      "cta": "Soyez le premier à partager"
+    },
+    "form": {
+      "title": "Partagez votre histoire",
+      "titlePlaceholder": "Donnez un titre à votre histoire...",
+      "category": "Catégorie",
+      "content": "Votre histoire",
+      "contentPlaceholder": "Partagez votre expérience sur AfroConnect — comment vous vous êtes connecté, ce que vous avez réalisé, ce que vous avez appris...",
+      "coverImage": "Image de couverture (optionnel)",
+      "submit": "Soumettre l'histoire",
+      "submitting": "Soumission en cours...",
+      "success": "Votre histoire a été soumise pour examen!",
+      "error": "Échec de la soumission de l'histoire. Veuillez réessayer."
+    }
+  },
+
+  "services": {
+    "title": "Services professionnels",
+    "subtitle": "Un accompagnement expert pour vous aider à réussir — des profils soignés aux plans d'affaires prêts pour les investisseurs",
+    "resumeWriting": {
+      "title": "Rédaction de CV et de profil",
+      "description": "Obtenez un CV professionnellement rédigé et un profil AfroConnect qui met en valeur vos forces, votre expérience et votre proposition de valeur.",
+      "features": ["Rédaction professionnelle de CV", "Optimisation du profil AfroConnect", "Alignement du profil LinkedIn", "Modèles de lettre de motivation"]
+    },
+    "businessPlan": {
+      "title": "Développement de plan d'affaires",
+      "description": "Travaillez avec des consultants expérimentés pour créer un plan d'affaires convaincant qui attire les investisseurs et guide la stratégie de croissance de votre entreprise.",
+      "features": ["Rédaction du résumé exécutif", "Projections financières", "Analyse de marché", "Préparation du pitch investisseur"]
+    },
+    "mentorship": {
+      "title": "Mentorat individuel",
+      "description": "Soyez mis en relation avec des opérateurs et investisseurs expérimentés qui peuvent vous guider dans les défis spécifiques à votre industrie et à votre stade.",
+      "features": ["Accompagnement spécifique au secteur", "Stratégie de levée de fonds", "Support d'entrée sur le marché", "Coaching en leadership"]
+    },
+    "legalCompliance": {
+      "title": "Juridique et conformité",
+      "description": "Naviguez dans le paysage réglementaire des marchés africains avec des conseils d'experts sur l'enregistrement des entreprises, la conformité et les opérations transfrontalières.",
+      "features": ["Enregistrement d'entreprise", "Conformité réglementaire", "Opérations transfrontalières", "Modèles de contrats"]
+    },
+    "cta": {
+      "title": "Besoin d'une solution sur mesure?",
+      "subtitle": "Dites-nous ce dont vous avez besoin et nous vous mettrons en contact avec le bon expert.",
+      "button": "Contactez-nous"
+    },
+    "requestService": "Demander le service",
+    "comingSoon": "Bientôt disponible",
+    "learnMore": "En savoir plus"
+  },
+
+  "learn": {
+    "title": "Apprendre et grandir",
+    "subtitle": "Ressources éducatives, analyses de marché et tout ce dont vous avez besoin pour réussir sur AfroConnect",
+    "sections": {
+      "memberTypes": "Comprendre les types de membres",
+      "investmentStages": "Les étapes d'investissement expliquées",
+      "globalNetwork": "Notre réseau mondial",
+      "accessOverGatekeeping": "Accès plutôt que verrouillage",
+      "trendingBusinesses": "Opportunités commerciales tendance",
+      "economicDevelopments": "Développements économiques en Afrique"
+    },
+    "featured": "En vedette",
+    "readMore": "Lire la suite",
+    "exploreAll": "Explorer toutes les ressources"
+  },
+
+  "memberTypes": {
+    "title": "Comprendre les quatre types de membres",
+    "subtitle": "AfroConnect sert quatre types distincts de membres. Découvrez comment chaque catégorie bénéficie de la plateforme et trouvez votre place.",
+    "entrepreneur": {
+      "title": "Entrepreneur",
+      "tagline": "Construire l'avenir des affaires africaines",
+      "description": "Les entrepreneurs sur AfroConnect sont des fondateurs, co-fondateurs et propriétaires d'entreprises construisant des entreprises sur les marchés africains. Que vous soyez au stade de l'idée ou en train de faire évoluer une entreprise éprouvée, la plateforme vous connecte aux ressources dont vous avez besoin.",
+      "benefits": ["Accédez aux investisseurs finançant activement votre secteur et stade", "Trouvez des co-fondateurs, conseillers et premiers membres d'équipe", "Bénéficiez du mentorat d'opérateurs qui ont déjà évolué avant vous", "Découvrez des opportunités de partenariat pour l'expansion du marché", "Présentez votre startup à un réseau vérifié de professionnels"]
+    },
+    "investor": {
+      "title": "Investisseur",
+      "tagline": "Trouvez et financez les entreprises les plus prometteuses d'Afrique",
+      "description": "Les investisseurs sur AfroConnect vont des business angels et capital-risqueurs aux family offices et fonds institutionnels. La plateforme fournit un flux de transactions organisé correspondant à votre thèse, préférence de stade et focus sectoriel.",
+      "benefits": ["Flux de transactions organisé correspondant à votre thèse d'investissement", "Profils de fondateurs vérifiés avec données de traction et info de stade", "Messagerie directe avec les fondateurs — pas d'intermédiaires", "Suivez et gérez votre pipeline au sein de la plateforme", "Connectez-vous avec des co-investisseurs pour des opportunités de syndication"]
+    },
+    "professional": {
+      "title": "Professionnel",
+      "tagline": "Faites avancer votre carrière sur les marchés africains",
+      "description": "Les professionnels sur AfroConnect comprennent des cadres, consultants, conseillers et travailleurs qualifiés cherchant des opportunités de carrière, des rôles consultatifs et des connexions professionnelles sur les marchés africains et la diaspora.",
+      "benefits": ["Parcourez les emplois, rôles consultatifs et opportunités de conseil", "Soyez mis en relation avec des entreprises ayant besoin de vos compétences", "Construisez un réseau professionnel transfrontalier", "Accédez au mentorat de leaders de l'industrie", "Mettez en valeur votre expertise auprès des recruteurs et fondateurs"]
+    },
+    "company": {
+      "title": "Entreprise",
+      "tagline": "Développez votre entreprise grâce à des connexions stratégiques",
+      "description": "Les entreprises sur AfroConnect comprennent des startups, PME, corporations et organisations cherchant des talents, partenariats, investissements et opportunités d'expansion sur les marchés africains.",
+      "benefits": ["Publiez des offres d'emploi et trouvez des talents qualifiés", "Découvrez des opportunités de partenariat et de distribution", "Connectez-vous avec des investisseurs intéressés par votre secteur", "Accédez à l'intelligence de marché et aux analyses commerciales", "Renforcez la présence de votre entreprise dans le réseau AfroConnect"]
+    },
+    "cta": {
+      "title": "Prêt à rejoindre?",
+      "subtitle": "Créez votre compte gratuit et sélectionnez le type de membre qui vous correspond le mieux.",
+      "button": "Commencer"
+    }
+  },
+
+  "investmentStages": {
+    "title": "Les étapes d'investissement expliquées",
+    "subtitle": "Comprendre les étapes de financement vous aide à identifier où se situe votre entreprise et ce que les investisseurs recherchent à chaque niveau.",
+    "preSeed": {
+      "title": "Pré-amorçage",
+      "range": "10 000 $ – 250 000 $",
+      "description": "La toute première étape de financement. Vous avez une idée, peut-être un prototype, mais pas encore de revenus significatifs. Le financement pré-amorçage provient généralement de l'épargne personnelle, des amis et de la famille, ou des business angels early-stage.",
+      "whatInvestorsLookFor": "Une vision convaincante, une équipe fondatrice solide, des preuves d'étude de marché et un premier prototype ou MVP.",
+      "example": "Un fondateur fintech à Lagos construit une démo d'application de paiement mobile et lève 50 000 $ auprès de deux business angels pour embaucher un développeur et lancer un pilote avec 100 utilisateurs."
+    },
+    "seed": {
+      "title": "Amorçage",
+      "range": "250 000 $ – 2 M$",
+      "description": "Le financement d'amorçage vous aide à construire votre produit, trouver l'adéquation produit-marché et acquérir vos premiers vrais clients. À ce stade, vous avez un produit fonctionnel et une traction initiale.",
+      "whatInvestorsLookFor": "Un produit lancé, une adoption précoce des utilisateurs, des revenus initiaux ou des métriques d'engagement solides, et une voie claire vers la croissance.",
+      "example": "Une startup agritech à Nairobi avec 500 agriculteurs sur sa plateforme lève 1 M$ auprès d'un VC seed pour s'étendre à trois nouveaux comtés et développer son réseau logistique."
+    },
+    "seriesA": {
+      "title": "Série A",
+      "range": "2 M$ – 15 M$",
+      "description": "La Série A consiste à faire évoluer ce qui fonctionne. Vous avez prouvé l'adéquation produit-marché et avez besoin de capital pour développer votre équipe, vous étendre à de nouveaux marchés et optimiser votre modèle commercial.",
+      "whatInvestorsLookFor": "Une adéquation produit-marché prouvée, des métriques unitaires solides, un modèle commercial évolutif et une stratégie claire pour utiliser le capital afin d'accélérer la croissance.",
+      "example": "Une entreprise healthtech opérant au Rwanda et au Kenya avec 500 000 $ de revenus annuels récurrents lève 8 M$ en Série A pour s'étendre en Afrique de l'Est et lancer une gamme de produits B2B."
+    },
+    "seriesB": {
+      "title": "Série B et au-delà",
+      "range": "15 M$+",
+      "description": "Les tours de Série B et ultérieurs sont pour les entreprises qui ont déjà considérablement évolué et ont besoin de capital pour dominer leur marché, s'étendre à l'international ou préparer une sortie.",
+      "whatInvestorsLookFor": "Une forte croissance des revenus, un leadership de marché dans au moins une géographie, une équipe de direction éprouvée et un chemin crédible vers la rentabilité ou la sortie.",
+      "example": "Une plateforme logistique opérant dans 5 pays africains avec 5 M$ de revenus annuels récurrents lève 30 M$ en Série B pour s'étendre à 15 pays et construire sa propre flotte de véhicules de livraison."
+    },
+    "stageAgnostic": {
+      "title": "Investissement indépendant du stade",
+      "description": "Certains investisseurs ne se limitent pas à un stade spécifique. Les investisseurs indépendants du stade évaluent les opportunités en fonction de l'équipe, du marché et du potentiel d'impact — quel que soit votre stade.",
+      "whatItMeans": "Si vous construisez quelque chose d'exceptionnel, les investisseurs indépendants du stade peuvent être intéressés à n'importe quel moment de votre parcours. Concentrez-vous sur une histoire convaincante sur votre équipe, votre marché et votre traction.",
+      "example": "Un fonds d'impact investit à tous les stades dans des entreprises abordant l'inclusion financière en Afrique. Ils émettent des chèques de 100 000 $ à 10 M$ selon l'opportunité."
+    },
+    "cta": {
+      "title": "Vous connaissez votre stade?",
+      "subtitle": "Créez votre profil et soyez mis en relation avec des investisseurs actifs à votre stade de financement.",
+      "button": "Trouvez vos investisseurs"
+    }
+  },
+
+  "globalNetwork": {
+    "title": "Notre réseau mondial",
+    "subtitle": "AfroConnect connecte les entrepreneurs, investisseurs et professionnels sur chaque continent — construisant des ponts entre les opportunités africaines et le capital mondial.",
+    "intro": "La force d'AfroConnect est sa portée. Nos membres couvrent l'Afrique, l'Europe, l'Amérique du Nord, le Moyen-Orient et l'Asie — créant un réseau véritablement mondial axé sur les opportunités africaines.",
+    "regions": {
+      "africa": {
+        "title": "Afrique",
+        "description": "Le cœur de notre réseau. Des membres dans toute l'Afrique de l'Est, de l'Ouest, du Nord, Centrale et Australe — de Lagos à Nairobi, de Kigali au Cap, du Caire à Accra."
+      },
+      "europe": {
+        "title": "Europe",
+        "description": "Investisseurs, professionnels de la diaspora et entreprises cherchant à entrer ou à s'associer avec les marchés africains — basés à Londres, Paris, Berlin, Amsterdam et au-delà."
+      },
+      "northAmerica": {
+        "title": "Amérique du Nord",
+        "description": "VCs, fonds d'impact et entrepreneurs de la diaspora se connectant avec les opportunités chez eux — de New York et San Francisco à Toronto et au-delà."
+      },
+      "middleEast": {
+        "title": "Moyen-Orient et Asie",
+        "description": "Intérêt croissant des investisseurs pour les marchés africains depuis Dubaï, Singapour et au-delà — partenaires commerciaux et allocateurs de capital cherchant de nouvelles frontières."
+      }
+    },
+    "benefits": {
+      "title": "Pourquoi un réseau mondial est important",
+      "crossBorder": {
+        "title": "Connexions transfrontalières",
+        "description": "Trouvez des partenaires, investisseurs et talents où qu'ils soient. La géographie n'est plus un obstacle."
+      },
+      "diversePerspectives": {
+        "title": "Perspectives diversifiées",
+        "description": "Une base de membres mondiale apporte une expérience diversifiée, des connaissances de marché et des approches pour résoudre les défis commerciaux."
+      },
+      "capitalFlow": {
+        "title": "Le capital circule dans les deux sens",
+        "description": "Les investisseurs internationaux découvrent les opportunités africaines, et les entreprises africaines accèdent aux marchés et à l'expertise mondiaux."
+      },
+      "diasporaConnection": {
+        "title": "Connexion diaspora",
+        "description": "Les professionnels africains à l'étranger restent connectés aux opportunités chez eux, contribuant leur expertise et investissement."
+      }
+    },
+    "cta": {
+      "title": "Rejoignez le réseau mondial",
+      "subtitle": "Peu importe où vous êtes dans le monde, AfroConnect vous connecte aux opportunités africaines.",
+      "button": "Créer un compte gratuit"
+    }
+  },
+
+  "accessOverGatekeeping": {
+    "title": "Accès plutôt que verrouillage",
+    "subtitle": "Ce que cela signifie, pourquoi c'est important, et comment cela bénéficie à chaque membre d'AfroConnect.",
+    "intro": "Dans les réseaux d'affaires traditionnels, qui vous connaissez détermine ce à quoi vous accédez. Les meilleures offres, emplois et partenariats vont à ceux qui sont déjà connectés — laissant les personnes talentueuses à l'écart.",
+    "whatItMeans": {
+      "title": "Ce que signifie accès plutôt que verrouillage",
+      "description": "Accès plutôt que verrouillage est le principe fondateur d'AfroConnect. Cela signifie que chaque membre — quel que soit son parcours, sa localisation ou son réseau existant — obtient un accès égal aux opportunités, connexions et ressources sur la plateforme.",
+      "points": [
+        "Pas de niveaux exclusifs qui excluent les fondateurs early-stage",
+        "Pas de modèles payants pour se connecter qui favorisent les membres aisés",
+        "Pas d'algorithmes opaques qui cachent les opportunités à certains utilisateurs",
+        "Chaque membre vérifié peut parcourir, se connecter et postuler de manière égale"
+      ]
+    },
+    "howItBenefits": {
+      "title": "Comment cela vous bénéficie",
+      "founders": {
+        "title": "Pour les fondateurs",
+        "description": "Vous n'avez pas besoin d'une introduction chaleureuse pour atteindre un investisseur. Si votre profil correspond à sa thèse, il vous voit — et vous le voyez."
+      },
+      "investors": {
+        "title": "Pour les investisseurs",
+        "description": "Vous découvrez un flux de transactions de toute l'Afrique, pas seulement des fondateurs qui connaissent quelqu'un dans votre réseau. Les meilleures opportunités émergent en fonction de la compatibilité, pas des connexions."
+      },
+      "professionals": {
+        "title": "Pour les professionnels",
+        "description": "Les opportunités de carrière, les rôles consultatifs et le mentorat sont visibles pour tous ceux qui se qualifient — pas cachés derrière des portes closes ou des canaux sur recommandation uniquement."
+      },
+      "companies": {
+        "title": "Pour les entreprises",
+        "description": "Trouvez des talents, partenaires et investisseurs en fonction de vos besoins, pas de vos connaissances. La plateforme égalise le terrain de jeu pour les entreprises de toutes tailles."
+      }
+    },
+    "inPractice": {
+      "title": "À quoi cela ressemble en pratique",
+      "examples": [
+        "Un fondateur débutant à Kigali peut envoyer un message directement à un investisseur à Londres — aucune introduction nécessaire",
+        "Un professionnel à Lagos voit les mêmes opportunités que quelqu'un avec 20 ans de connexions industrielles",
+        "Un investisseur découvre une startup prometteuse à Accra que personne dans son réseau existant ne connaissait",
+        "Une entreprise à Nairobi trouve un partenaire de distribution à Johannesburg grâce au moteur de correspondance de la plateforme"
+      ]
+    },
+    "cta": {
+      "title": "Faites l'expérience de la différence",
+      "subtitle": "Rejoignez un réseau où votre potentiel compte plus que vos connexions existantes.",
+      "button": "Commencer gratuitement"
+    }
+  },
+
+  "training": {
+    "title": "Programmes de formation",
+    "subtitle": "Développez les compétences dont vous avez besoin pour réussir — programmes de formation sélectionnés pour entrepreneurs, investisseurs et professionnels.",
+    "categories": {
+      "entrepreneurship": {
+        "title": "Entrepreneuriat",
+        "description": "Apprenez à créer, lancer et faire évoluer une entreprise sur les marchés africains. De l'idéation à la levée de fonds en passant par l'expansion.",
+        "programs": ["Atelier Business Model Canvas", "Masterclass levée de fonds", "Stratégie d'entrée sur le marché", "Modélisation financière pour startups"]
+      },
+      "investment": {
+        "title": "Investissement et finance",
+        "description": "Comprenez le paysage de l'investissement en Afrique. Apprenez la due diligence, la structuration d'opérations, la gestion de portefeuille et les stratégies de sortie.",
+        "programs": ["Introduction au business angel", "Fondamentaux de la due diligence", "Atelier structuration d'opérations", "Cadre d'investissement d'impact"]
+      },
+      "leadership": {
+        "title": "Leadership et management",
+        "description": "Développez les compétences en leadership nécessaires pour construire et gérer des équipes performantes sur des marchés diversifiés.",
+        "programs": ["Programme leadership exécutif", "Team building interculturel", "Prise de décision stratégique", "Résolution de conflits pour leaders"]
+      },
+      "digital": {
+        "title": "Compétences numériques",
+        "description": "Maîtrisez les outils et stratégies numériques qui propulsent les entreprises modernes. Du marketing digital à l'analyse de données en passant par la gestion de produit.",
+        "programs": ["Stratégie marketing digital", "Analyse de données pour entreprises", "Fondamentaux gestion de produit", "E-Commerce sur les marchés africains"]
+      }
+    },
+    "cta": {
+      "title": "Vous voulez être informé des prochains programmes?",
+      "subtitle": "Créez un compte gratuit et nous vous informerons quand de nouvelles opportunités de formation seront disponibles.",
+      "button": "Être notifié"
+    },
+    "comingSoon": "Bientôt disponible",
+    "enrollNow": "S'inscrire maintenant",
+    "spotsAvailable": "places disponibles",
+    "duration": "Durée",
+    "level": "Niveau",
+    "format": "Format"
+  },
+
+  "aiAssistant": {
+    "title": "Assistant business intelligent",
+    "subtitle": "Votre assistant business personnel — pour gérer la comptabilité, les emails, les reçus et les documents fiscaux, le tout en un seul endroit.",
+    "intro": "Gérer une entreprise en Afrique signifie jongler avec de multiples tâches avec des ressources limitées. Notre assistant business intelligent est conçu pour gérer le travail administratif afin que vous puissiez vous concentrer sur la croissance de votre entreprise.",
+    "features": {
+      "bookkeeping": {
+        "title": "Support comptable",
+        "description": "Suivez vos revenus, dépenses et transactions financières avec une comptabilité simple et automatisée. Obtenez des résumés mensuels et des rapports de santé financière.",
+        "highlights": ["Catégorisation automatique des transactions", "Résumés financiers mensuels", "Suivi des flux de trésorerie", "Support multi-devises"]
+      },
+      "emailReplies": {
+        "title": "Réponses email intelligentes",
+        "description": "Rédigez des réponses email professionnelles pour les demandes d'investisseurs, propositions de partenariat et communications clients — économisant des heures chaque semaine.",
+        "highlights": ["Ajustement du ton professionnel", "Bibliothèque de modèles", "Support multilingue", "Suggestions contextuelles"]
+      },
+      "receiptTracking": {
+        "title": "Suivi des reçus",
+        "description": "Prenez une photo de votre reçu et il est automatiquement catégorisé, stocké et prêt pour votre comptable ou déclaration fiscale.",
+        "highlights": ["Extraction photo-données", "Catégorisation automatique", "Stockage cloud et sauvegarde", "Rapports prêts à exporter"]
+      },
+      "taxDocuments": {
+        "title": "Gestion des documents fiscaux",
+        "description": "Organisez vos documents fiscaux, suivez les échéances et générez des rapports qui simplifient votre déclaration fiscale dans plusieurs juridictions.",
+        "highlights": ["Organisation des documents", "Rappels d'échéances", "Génération de rapports", "Support multi-juridictions"]
+      }
+    },
+    "privacy": {
+      "title": "Vos données, votre contrôle",
+      "description": "Vos données financières et documents sont chiffrés, stockés en sécurité et jamais partagés avec des tiers. Vous contrôlez qui voit quoi — toujours.",
+      "points": ["Chiffrement de bout en bout", "Pas de partage de données avec des tiers", "Export complet des données à tout moment", "Conforme aux réglementations de protection des données"]
+    },
+    "cta": {
+      "title": "Intéressé par l'assistant business intelligent?",
+      "subtitle": "Cette fonctionnalité arrive bientôt. Créez un compte pour être le premier informé.",
+      "button": "Rejoindre la liste d'attente"
+    },
+    "comingSoon": "Bientôt disponible",
+    "beta": "Bêta"
+  },
+
+  "trendingBusinesses": {
+    "title": "Opportunités d'affaires tendances en Afrique",
+    "subtitle": "Explorez les secteurs moteurs de la croissance à travers le continent — de la fintech à l'énergie propre, ce sont les industries où les investisseurs et les fondateurs ambitieux construisent l'avenir.",
+    "sectors": {
+      "fintech": {
+        "title": "Fintech",
+        "description": "Les paiements mobiles, la banque numérique et l'assurance transforment l'accès financier en Afrique. Avec plus de 60% de la population non bancarisée, la fintech reste la plus grande opportunité du continent.",
+        "growth": "Marché projeté à 65 milliards $ d'ici 2030"
+      },
+      "healthtech": {
+        "title": "Healthtech",
+        "description": "La télémédecine, les diagnostics numériques et les plateformes d'assurance maladie comblent le fossé sanitaire, en particulier dans les zones rurales avec un accès limité aux installations médicales.",
+        "growth": "Croissance de 15% par an"
+      },
+      "agritech": {
+        "title": "Agritech",
+        "description": "L'agriculture intelligente, l'optimisation de la chaîne d'approvisionnement et les plateformes d'accès au marché aident les petits agriculteurs à augmenter leurs rendements et à se connecter directement avec les acheteurs.",
+        "growth": "L'Afrique nourrit 60% des terres arables mondiales"
+      },
+      "ecommerce": {
+        "title": "E-Commerce & Logistique",
+        "description": "La livraison du dernier kilomètre, les places de marché numériques et les plateformes de commerce transfrontalier débloquent le marché de consommation de 1,2 billion $ de l'Afrique.",
+        "growth": "75 milliards $ d'e-commerce projeté d'ici 2025"
+      },
+      "edtech": {
+        "title": "Edtech",
+        "description": "Les plateformes d'apprentissage en ligne, de développement des compétences et de formation professionnelle comblent le fossé éducatif pour la population jeune et en croissance rapide de l'Afrique.",
+        "growth": "40% de la population africaine a moins de 15 ans"
+      },
+      "cleanEnergy": {
+        "title": "Énergie Propre",
+        "description": "Les systèmes solaires domestiques, les mini-réseaux et les solutions de cuisson propre répondent au défi de l'accès à l'énergie en Afrique tout en créant d'immenses opportunités commerciales.",
+        "growth": "600M de personnes manquent d'accès à l'électricité"
+      }
+    },
+    "cta": {
+      "title": "Vous voyez une opportunité ?",
+      "subtitle": "Rejoignez AfroConnect pour vous connecter avec les fondateurs et investisseurs qui construisent dans ces secteurs.",
+      "button": "Rejoindre le réseau"
+    }
+  },
+
+  "economicDevelopments": {
+    "title": "Développements économiques en Afrique",
+    "subtitle": "Tendances économiques clés, accords commerciaux et changements démographiques qui façonnent l'avenir des affaires sur le continent africain.",
+    "items": {
+      "afcfta": {
+        "title": "Zone de Libre-Échange Continentale Africaine (ZLECAf)",
+        "description": "La plus grande zone de libre-échange au monde par nombre de pays. La ZLECAf vise à créer un marché continental unique pour les biens et services, augmentant le commerce intra-africain de 52% en éliminant les droits d'importation.",
+        "impact": "Ouvre un PIB combiné de 3,4 billions $ à travers 54 pays"
+      },
+      "digitalInfrastructure": {
+        "title": "Expansion de l'Infrastructure Numérique",
+        "description": "Les câbles sous-marins, les déploiements 5G et les investissements dans les centres de données transforment le paysage numérique de l'Afrique. La pénétration d'internet croît de 20% par an sur le continent.",
+        "impact": "Plus de 700 millions d'utilisateurs internet projetés d'ici 2030"
+      },
+      "youthDemographics": {
+        "title": "Avantage Démographique Jeune",
+        "description": "L'Afrique a la population la plus jeune du monde avec un âge médian de 19 ans. D'ici 2050, une personne sur quatre sur Terre sera africaine, créant un marché de consommateurs et de talents sans précédent.",
+        "impact": "1,7 milliard d'Africains en âge de travailler d'ici 2030"
+      },
+      "startupEcosystem": {
+        "title": "Croissance de l'Écosystème Startup",
+        "description": "Les startups africaines ont levé plus de 5 milliards $ en 2022. Les hubs technologiques de Lagos, Nairobi, Le Caire et Cape Town produisent des licornes et attirent le capital-risque mondial à un rythme accéléré.",
+        "impact": "Plus de 700 hubs technologiques actifs sur le continent"
+      },
+      "urbanization": {
+        "title": "Infrastructure & Urbanisation",
+        "description": "L'Afrique s'urbanise plus vite que tout autre continent. Cela crée d'énormes opportunités dans la construction, l'immobilier, les transports et les services urbains dans des villes en croissance rapide.",
+        "impact": "Les villes africaines ajouteront 950 millions d'habitants d'ici 2050"
+      },
+      "regionalBlocs": {
+        "title": "Blocs Économiques Régionaux",
+        "description": "Les communautés économiques comme la CEDEAO, la CAE et la SADC renforcent l'intégration régionale, réduisent les barrières commerciales et créent des marchés plus larges pour les entreprises.",
+        "impact": "Le commerce intra-africain croît de 8% par an"
+      }
+    },
+    "cta": {
+      "title": "Positionnez-vous pour la croissance",
+      "subtitle": "Rejoignez AfroConnect pour vous connecter avec les personnes et les opportunités qui façonnent l'avenir économique de l'Afrique.",
+      "button": "Commencer gratuitement"
+    }
+  },
+
+  "labels": {
+    "whatInvestorsLookFor": "Ce que recherchent les investisseurs",
+    "whatThisMeans": "Ce que cela signifie",
+    "realWorldExample": "Exemple concret",
+    "programs": "Programmes",
+    "step": "Étape"
   }
 }

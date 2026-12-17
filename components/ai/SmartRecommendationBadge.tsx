@@ -97,7 +97,7 @@ export default function SmartRecommendationBadge({ userId, userProfile, currentU
   if (error) {
     return (
       <div className="mt-2 flex items-center gap-2 text-xs">
-        <span className="text-red-600">AI Match unavailable: {error}</span>
+        <span className="text-red-600">Match unavailable: {error}</span>
         <button onClick={analyzeMatch} disabled={loading} className="text-purple-700 font-medium hover:underline disabled:opacity-50">
           {loading ? 'Retrying...' : 'Retry'}
         </button>
@@ -121,7 +121,7 @@ export default function SmartRecommendationBadge({ userId, userProfile, currentU
           ) : (
             <>
               <Sparkles className="h-3 w-3" />
-              <span>AI Match</span>
+              <span>Smart Match</span>
             </>
           )}
         </button>

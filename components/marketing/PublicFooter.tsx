@@ -51,8 +51,13 @@ export default function PublicFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#ai" className="text-gray-400 hover:text-gold-500 transition-colors">
-                  {t('footer.whatOurAIDoes')}
+                <Link href="/blog" className="text-gray-400 hover:text-gold-500 transition-colors">
+                  {t('nav.blog')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/learn" className="text-gray-400 hover:text-gold-500 transition-colors">
+                  {t('nav.learn')}
                 </Link>
               </li>
             </ul>
@@ -64,6 +69,16 @@ export default function PublicFooter() {
               <li>
                 <Link href="/about" className="text-gray-400 hover:text-gold-500 transition-colors">
                   {t('footer.aboutAndTeam')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="text-gray-400 hover:text-gold-500 transition-colors">
+                  {t('services.title')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/training" className="text-gray-400 hover:text-gold-500 transition-colors">
+                  {t('training.title')}
                 </Link>
               </li>
               <li>

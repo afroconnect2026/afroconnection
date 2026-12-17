@@ -67,7 +67,7 @@ export default function ProfileCompatibility({
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 border-3 border-blue-300 border-t-blue-600 rounded-full animate-spin" />
           <div>
-            <h3 className="font-semibold text-gray-900">🤖 AI Match Analysis</h3>
+            <h3 className="font-semibold text-gray-900">🤝 Compatibility Analysis</h3>
             <p className="text-sm text-gray-600">Analyzing profile compatibility...</p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function ProfileCompatibility({
       <div className="flex items-start justify-between mb-4">
         <div>
           <h3 className="text-lg font-bold text-gray-900 mb-1">
-            🤖 AI Match Analysis
+            🤝 Compatibility Analysis
           </h3>
           <p className="text-sm text-gray-600">{analysis.reasoning}</p>
         </div>
@@ -212,7 +212,7 @@ export default function ProfileCompatibility({
       {/* Footer Note */}
       <div className="mt-4 pt-4 border-t border-gray-200">
         <p className="text-xs text-gray-500 text-center">
-          AI-powered analysis based on profile information • Updated every hour
+          Smart analysis based on profile information • Your data stays private and secure
         </p>
       </div>
     </div>

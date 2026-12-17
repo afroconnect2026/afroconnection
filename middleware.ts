@@ -18,6 +18,11 @@ export async function middleware(req: NextRequest) {
     '/about',
     '/support',
     '/legal',
+    '/blog',
+    '/services',
+    '/learn',
+    '/training',
+    '/assistant',
   ]
   const isPublicPath = publicPaths.some(path => req.nextUrl.pathname.startsWith(path))
 

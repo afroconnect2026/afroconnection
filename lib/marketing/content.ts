@@ -346,15 +346,15 @@ export function getOnboardingQuestion(
 /* 3. Practical AI                                                     */
 /* ------------------------------------------------------------------ */
 
-export const AI_HEADLINE = 'What our AI actually does for you'
+export const AI_HEADLINE = 'How Smart Matching works for you'
 export const AI_SUBHEADLINE =
-  'No buzzwords. Three concrete jobs the matching engine does every time you use AfroConnect.'
+  'No buzzwords. Three concrete jobs the matching engine does every time you use AfroConnect. Your data stays private and secure throughout.'
 
 export const AI_CAPABILITIES: AiCapability[] = [
   {
     title: 'Smart Matching',
     example:
-      'Our AI matches fintech investors with founders in Africa who are raising seed funding.',
+      'Our matching engine connects fintech investors with founders in Africa who are raising seed funding.',
     supporting:
       'It reads sector, stage, ticket size and location on both sides, so an investor writing $250K seed cheques into fintech sees exactly those founders — not a feed of everyone.',
     icon: 'Target',

@@ -76,7 +76,7 @@ export default function OpportunityMatchBadge({
         ) : (
           <Sparkles className="h-3 w-3" />
         )}
-        <span>{loading ? 'Analyzing...' : 'AI Match'}</span>
+        <span>{loading ? 'Analyzing...' : 'Smart Match'}</span>
       </button>
     )
   }
@@ -96,7 +96,7 @@ export default function OpportunityMatchBadge({
         ) : (
           <>
             <Sparkles className="h-4 w-4" />
-            <span>Check AI Match</span>
+            <span>Check Compatibility</span>
           </>
         )}
       </button>

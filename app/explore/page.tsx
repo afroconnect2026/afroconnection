@@ -10,15 +10,18 @@ import {
   Search,
   Filter,
   MapPin,
-  Briefcase,
   TrendingUp,
   Award,
   Building2,
   Rocket,
   Globe,
   Users,
-  MessageCircle
+  MessageCircle,
+  BookOpen,
+  Lightbulb,
+  ArrowRight
 } from 'lucide-react'
+import Link from 'next/link'
 import toast from 'react-hot-toast'
 import SmartRecommendationBadge from '@/components/ai/SmartRecommendationBadge'
 import MatchBadge from '@/components/ai/MatchBadge'
@@ -206,6 +209,48 @@ export default function ExplorePage() {
             <p className="text-gray-600">
               {t('explore.subtitle')}
             </p>
+          </div>
+
+          {/* Educational Intro Banner */}
+          <div className="bg-gradient-to-r from-primary-50 to-gold-50 rounded-xl p-6 border border-primary-100 mb-8">
+            <div className="flex items-start space-x-4">
+              <div className="bg-primary-100 rounded-lg p-3 flex-shrink-0">
+                <Lightbulb className="h-6 w-6 text-primary-600" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-lg font-bold text-navy-900 mb-1">
+                  {t('explore.introTitle')}
+                </h2>
+                <p className="text-sm text-gray-600 mb-3">
+                  {t('explore.introDescription')}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/learn/member-types"
+                    className="inline-flex items-center space-x-1 text-sm font-medium text-primary-600 hover:text-primary-700"
+                  >
+                    <BookOpen className="h-4 w-4" />
+                    <span>{t('explore.introMemberTypes')}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                  <Link
+                    href="/learn/global-network"
+                    className="inline-flex items-center space-x-1 text-sm font-medium text-primary-600 hover:text-primary-700"
+                  >
+                    <Globe className="h-4 w-4" />
+                    <span>{t('explore.introGlobalNetwork')}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                  <Link
+                    href="/learn"
+                    className="inline-flex items-center space-x-1 text-sm font-medium text-gold-600 hover:text-gold-700"
+                  >
+                    <span>{t('explore.introLearnMore')}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Search & Filters */}

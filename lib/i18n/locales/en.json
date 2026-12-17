@@ -42,7 +42,9 @@
     "logout": "Logout",
     "home": "Home",
     "howItWorks": "How It Works",
-    "about": "About"
+    "about": "About",
+    "learn": "Learn",
+    "blog": "Blog"
   },
 
   "home": {
@@ -82,8 +84,8 @@
         "description": "Add your sector, stage, ticket size or expertise. The more specific you are, the sharper your matches."
       },
       "3": {
-        "title": "Get Matched by AI",
-        "description": "Our AI pairs you with the people whose goals, stage and geography align with yours — no spray-and-pray outreach."
+        "title": "Get Personalized Matches",
+        "description": "Our matching engine pairs you with the people whose goals, stage and geography align with yours — no spray-and-pray outreach. Your data stays private and secure."
       },
       "4": {
         "title": "Connect & Chat",
@@ -168,7 +170,7 @@
     "howItWorks": "How It Works",
     "publicPreview": "Public Preview",
     "events": "Events",
-    "whatOurAIDoes": "What Our AI Does",
+    "whatOurAIDoes": "How Smart Matching Works",
     "company": "Company",
     "aboutAndTeam": "About & Team",
     "support": "Support",
@@ -373,7 +375,12 @@
     "noMembers": "No members found",
     "tryAdjusting": "Try adjusting your search or filters",
     "viewProfile": "View Profile",
-    "noBio": "No bio provided yet"
+    "noBio": "No bio provided yet",
+    "introTitle": "Welcome to the AfroConnect Network",
+    "introDescription": "Browse members from across Africa and the diaspora. Use filters to find entrepreneurs, investors, professionals, or companies that match your goals.",
+    "introMemberTypes": "Understand Member Types",
+    "introGlobalNetwork": "Our Global Network",
+    "introLearnMore": "Learn & Grow"
   },
 
   "connections": {
@@ -697,13 +704,14 @@
   },
 
   "ai": {
-    "smartMatch": "AI Smart Match",
+    "smartMatch": "Smart Match",
     "compatibility": "Compatibility Analysis",
     "matchScore": "Match Score",
     "analyzing": "Analyzing compatibility...",
     "strongMatch": "Strong Match",
     "moderateMatch": "Moderate Match",
-    "weakMatch": "Weak Match"
+    "weakMatch": "Weak Match",
+    "privacyNote": "Your personal information is protected, safe, and secure. We never share your data without your consent."
   },
 
   "about": {
@@ -836,11 +844,11 @@
 
   "aiExplained": {
     "badge": "Matching, explained",
-    "headline": "What our AI actually does for you",
-    "subheadline": "No buzzwords. Three concrete jobs the matching engine does every time you use AfroConnect.",
+    "headline": "How Smart Matching works for you",
+    "subheadline": "No buzzwords. Three concrete jobs the matching engine does every time you use AfroConnect. Your data stays private and secure throughout.",
     "smartMatching": {
       "title": "Smart Matching",
-      "example": "Our AI matches fintech investors with founders in Africa who are raising seed funding.",
+      "example": "Our matching engine connects fintech investors with founders in Africa who are raising seed funding.",
       "supporting": "It reads sector, stage, ticket size and location on both sides, so an investor writing $250K seed cheques into fintech sees exactly those founders — not a feed of everyone."
     },
     "profileOptimization": {
@@ -857,5 +865,431 @@
     "matchExamples": "Illustrative examples of the matches the engine produces — every one carries a score and a reason.",
     "matchScore": "Match score",
     "matchWhy": "Why: "
+  },
+
+  "blog": {
+    "title": "Stories & Insights",
+    "subtitle": "Real experiences, success stories, and insights from the AfroConnect community",
+    "readMore": "Read More",
+    "shareStory": "Share Your Story",
+    "featured": "Featured",
+    "categories": {
+      "all": "All",
+      "successStories": "Success Stories",
+      "insights": "Insights",
+      "tips": "Tips & Advice",
+      "news": "Platform News"
+    },
+    "empty": {
+      "title": "Stories Coming Soon",
+      "message": "Our community is growing! Check back soon for inspiring stories from AfroConnect members.",
+      "cta": "Be the first to share"
+    },
+    "form": {
+      "title": "Share Your Story",
+      "titlePlaceholder": "Give your story a title...",
+      "category": "Category",
+      "content": "Your Story",
+      "contentPlaceholder": "Share your experience on AfroConnect — how you connected, what you achieved, what you learned...",
+      "coverImage": "Cover Image (optional)",
+      "submit": "Submit Story",
+      "submitting": "Submitting...",
+      "success": "Your story has been submitted for review!",
+      "error": "Failed to submit story. Please try again."
+    }
+  },
+
+  "services": {
+    "title": "Professional Services",
+    "subtitle": "Expert support to help you succeed — from polished profiles to investor-ready business plans",
+    "resumeWriting": {
+      "title": "Résumé & Profile Writing",
+      "description": "Get a professionally written résumé and AfroConnect profile that highlights your strengths, experience, and value proposition to potential employers, investors, and partners.",
+      "features": ["Professional résumé writing", "AfroConnect profile optimization", "LinkedIn profile alignment", "Cover letter templates"]
+    },
+    "businessPlan": {
+      "title": "Business Plan Development",
+      "description": "Work with experienced consultants to create a compelling business plan that attracts investors and guides your company's growth strategy.",
+      "features": ["Executive summary writing", "Financial projections", "Market analysis", "Investor pitch preparation"]
+    },
+    "mentorship": {
+      "title": "One-on-One Mentorship",
+      "description": "Get matched with experienced operators and investors who can guide you through challenges specific to your industry and stage.",
+      "features": ["Sector-specific guidance", "Fundraising strategy", "Market entry support", "Leadership coaching"]
+    },
+    "legalCompliance": {
+      "title": "Legal & Compliance",
+      "description": "Navigate the regulatory landscape across African markets with expert guidance on company registration, compliance, and cross-border operations.",
+      "features": ["Company registration", "Regulatory compliance", "Cross-border operations", "Contract templates"]
+    },
+    "cta": {
+      "title": "Need a custom solution?",
+      "subtitle": "Tell us what you need and we will connect you with the right expert.",
+      "button": "Contact Us"
+    },
+    "requestService": "Request Service",
+    "comingSoon": "Coming Soon",
+    "learnMore": "Learn More"
+  },
+
+  "learn": {
+    "title": "Learn & Grow",
+    "subtitle": "Educational resources, market insights, and everything you need to succeed on AfroConnect",
+    "sections": {
+      "memberTypes": "Understanding Member Types",
+      "investmentStages": "Investment Stages Explained",
+      "globalNetwork": "Our Worldwide Network",
+      "accessOverGatekeeping": "Access Over Gatekeeping",
+      "trendingBusinesses": "Trending Business Opportunities",
+      "economicDevelopments": "Economic Developments in Africa"
+    },
+    "featured": "Featured",
+    "readMore": "Read More",
+    "exploreAll": "Explore All Resources"
+  },
+
+  "memberTypes": {
+    "title": "Understanding the Four Member Types",
+    "subtitle": "AfroConnect serves four distinct types of members. Learn how each category benefits from the platform and find where you belong.",
+    "entrepreneur": {
+      "title": "Entrepreneur",
+      "tagline": "Building the future of African business",
+      "description": "Entrepreneurs on AfroConnect are founders, co-founders, and business owners building companies across African markets. Whether you are at the idea stage or scaling a proven business, the platform connects you with the resources you need.",
+      "benefits": ["Access investors actively funding your sector and stage", "Find co-founders, advisors, and early team members", "Get mentorship from operators who have scaled before you", "Discover partnership opportunities for market expansion", "Showcase your startup to a verified network of professionals"]
+    },
+    "investor": {
+      "title": "Investor",
+      "tagline": "Find and fund Africa's most promising ventures",
+      "description": "Investors on AfroConnect range from angel investors and venture capitalists to family offices and institutional funds. The platform provides curated deal flow matched to your thesis, stage preference, and sector focus.",
+      "benefits": ["Curated deal flow matched to your investment thesis", "Verified founder profiles with traction data and stage info", "Direct messaging with founders — no gatekeepers", "Track and manage your pipeline within the platform", "Connect with co-investors for syndicate opportunities"]
+    },
+    "professional": {
+      "title": "Professional",
+      "tagline": "Advance your career across African markets",
+      "description": "Professionals on AfroConnect include executives, consultants, advisors, and skilled workers looking for career opportunities, advisory roles, and professional connections across African markets and the diaspora.",
+      "benefits": ["Browse jobs, advisory roles, and consulting opportunities", "Get matched with companies that need your specific skills", "Build a professional network across borders", "Access mentorship from industry leaders", "Showcase your expertise to recruiters and founders"]
+    },
+    "company": {
+      "title": "Company",
+      "tagline": "Grow your business through strategic connections",
+      "description": "Companies on AfroConnect include startups, SMEs, corporations, and organizations looking for talent, partnerships, investment, and market expansion opportunities across Africa.",
+      "benefits": ["Post job openings and find qualified talent", "Discover partnership and distribution opportunities", "Connect with investors interested in your sector", "Access market intelligence and business insights", "Build your company's presence in the AfroConnect network"]
+    },
+    "cta": {
+      "title": "Ready to join?",
+      "subtitle": "Create your free account and select the member type that fits you best.",
+      "button": "Get Started"
+    }
+  },
+
+  "investmentStages": {
+    "title": "Investment Stages Explained",
+    "subtitle": "Understanding funding stages helps you identify where your business stands and what investors are looking for at each level.",
+    "preSeed": {
+      "title": "Pre-Seed",
+      "range": "$10K – $250K",
+      "description": "The earliest stage of funding. You have an idea, possibly a prototype, but no significant revenue yet. Pre-seed funding typically comes from personal savings, friends and family, or early-stage angel investors.",
+      "whatInvestorsLookFor": "A compelling vision, a strong founding team, evidence of market research, and an early prototype or MVP.",
+      "example": "A fintech founder in Lagos builds a demo of a mobile payment app and raises $50K from two angel investors to hire a developer and launch a pilot with 100 users."
+    },
+    "seed": {
+      "title": "Seed",
+      "range": "$250K – $2M",
+      "description": "Seed funding helps you build your product, find product-market fit, and acquire your first real customers. At this stage, you have a working product and some early traction.",
+      "whatInvestorsLookFor": "A launched product, early user adoption, initial revenue or strong engagement metrics, and a clear path to growth.",
+      "example": "An agritech startup in Nairobi with 500 farmers on its platform raises $1M from a seed-stage VC to expand to three new counties and build out its logistics network."
+    },
+    "seriesA": {
+      "title": "Series A",
+      "range": "$2M – $15M",
+      "description": "Series A is about scaling what works. You have proven product-market fit and need capital to grow your team, expand to new markets, and optimize your business model.",
+      "whatInvestorsLookFor": "Proven product-market fit, strong unit economics, a scalable business model, and a clear strategy for using the capital to accelerate growth.",
+      "example": "A healthtech company operating in Rwanda and Kenya with $500K ARR raises $8M in Series A to expand across East Africa and launch a B2B product line."
+    },
+    "seriesB": {
+      "title": "Series B and Beyond",
+      "range": "$15M+",
+      "description": "Series B and later rounds are for companies that have already scaled significantly and need capital to dominate their market, expand internationally, or prepare for an exit.",
+      "whatInvestorsLookFor": "Strong revenue growth, market leadership in at least one geography, a proven management team, and a credible path to profitability or exit.",
+      "example": "A logistics platform operating in 5 African countries with $5M ARR raises $30M in Series B to expand to 15 countries and build its own fleet of delivery vehicles."
+    },
+    "stageAgnostic": {
+      "title": "Stage-Agnostic Investment",
+      "description": "Some investors do not limit themselves to a specific stage. Stage-agnostic investors evaluate opportunities based on the team, the market, and the potential for impact — regardless of whether you are pre-seed or Series B.",
+      "whatItMeans": "If you are building something exceptional, stage-agnostic investors may be interested at any point in your journey. Focus on telling a compelling story about your team, your market, and your traction.",
+      "example": "An impact fund invests across all stages in companies addressing financial inclusion in Africa. They write cheques from $100K to $10M depending on the opportunity."
+    },
+    "cta": {
+      "title": "Know your stage?",
+      "subtitle": "Create your profile and get matched with investors active at your funding stage.",
+      "button": "Find Your Investors"
+    }
+  },
+
+  "globalNetwork": {
+    "title": "Our Worldwide Global Network",
+    "subtitle": "AfroConnect connects entrepreneurs, investors, and professionals across every continent — building bridges between African opportunity and global capital.",
+    "intro": "The strength of AfroConnect is its reach. Our members span Africa, Europe, North America, the Middle East, and Asia — creating a truly global network focused on African opportunity.",
+    "regions": {
+      "africa": {
+        "title": "Africa",
+        "description": "The heart of our network. Members across East, West, North, Central, and Southern Africa — from Lagos to Nairobi, Kigali to Cape Town, Cairo to Accra."
+      },
+      "europe": {
+        "title": "Europe",
+        "description": "Investors, diaspora professionals, and companies looking to enter or partner with African markets — based in London, Paris, Berlin, Amsterdam, and beyond."
+      },
+      "northAmerica": {
+        "title": "North America",
+        "description": "VCs, impact funds, and diaspora entrepreneurs connecting with opportunities back home — from New York and San Francisco to Toronto and beyond."
+      },
+      "middleEast": {
+        "title": "Middle East & Asia",
+        "description": "Growing investor interest in African markets from Dubai, Singapore, and beyond — trade partners and capital allocators seeking new frontiers."
+      }
+    },
+    "benefits": {
+      "title": "Why a Global Network Matters",
+      "crossBorder": {
+        "title": "Cross-Border Connections",
+        "description": "Find partners, investors, and talent regardless of where they are located. Geography is no longer a barrier."
+      },
+      "diversePerspectives": {
+        "title": "Diverse Perspectives",
+        "description": "A global member base brings diverse experience, market knowledge, and approaches to solving business challenges."
+      },
+      "capitalFlow": {
+        "title": "Capital Flows Both Ways",
+        "description": "International investors discover African opportunities, and African businesses access global markets and expertise."
+      },
+      "diasporaConnection": {
+        "title": "Diaspora Connection",
+        "description": "African professionals abroad stay connected to opportunities at home, contributing expertise and investment."
+      }
+    },
+    "cta": {
+      "title": "Join the Global Network",
+      "subtitle": "No matter where you are in the world, AfroConnect connects you to African opportunity.",
+      "button": "Create Free Account"
+    }
+  },
+
+  "accessOverGatekeeping": {
+    "title": "Access Over Gatekeeping",
+    "subtitle": "What it means, why it matters, and how it benefits every AfroConnect member.",
+    "intro": "In traditional business networks, who you know determines what you access. The best deals, jobs, and partnerships go to those who are already connected — leaving talented people on the outside looking in.",
+    "whatItMeans": {
+      "title": "What Access Over Gatekeeping Means",
+      "description": "Access over gatekeeping is AfroConnect's founding principle. It means every member — regardless of background, location, or existing network — gets equal access to opportunities, connections, and resources on the platform.",
+      "points": [
+        "No exclusive tiers that lock out early-stage founders",
+        "No pay-to-connect models that favour wealthy members",
+        "No opaque algorithms that hide opportunities from certain users",
+        "Every verified member can browse, connect, and apply equally"
+      ]
+    },
+    "howItBenefits": {
+      "title": "How This Benefits You",
+      "founders": {
+        "title": "For Founders",
+        "description": "You do not need a warm introduction to reach an investor. If your profile matches their thesis, they see you — and you see them."
+      },
+      "investors": {
+        "title": "For Investors",
+        "description": "You discover deal flow from across Africa, not just from founders who happen to know someone in your network. The best opportunities surface based on fit, not connections."
+      },
+      "professionals": {
+        "title": "For Professionals",
+        "description": "Career opportunities, advisory roles, and mentorship are visible to everyone who qualifies — not hidden behind closed doors or referral-only channels."
+      },
+      "companies": {
+        "title": "For Companies",
+        "description": "Find talent, partners, and investors based on what you need, not who you know. The platform levels the playing field for businesses of all sizes."
+      }
+    },
+    "inPractice": {
+      "title": "What This Looks Like in Practice",
+      "examples": [
+        "A first-time founder in Kigali can message an investor in London directly — no introduction needed",
+        "A professional in Lagos sees the same opportunities as someone with 20 years of industry connections",
+        "An investor discovers a promising startup in Accra that no one in their existing network had heard of",
+        "A company in Nairobi finds a distribution partner in Johannesburg through the platform's matching engine"
+      ]
+    },
+    "cta": {
+      "title": "Experience the difference",
+      "subtitle": "Join a network where your potential matters more than your existing connections.",
+      "button": "Get Started Free"
+    }
+  },
+
+  "training": {
+    "title": "Training Programs",
+    "subtitle": "Build the skills you need to succeed — curated training programs for entrepreneurs, investors, and professionals.",
+    "categories": {
+      "entrepreneurship": {
+        "title": "Entrepreneurship",
+        "description": "Learn how to build, launch, and scale a business in African markets. From ideation to fundraising to market expansion.",
+        "programs": ["Business Model Canvas Workshop", "Fundraising Masterclass", "Market Entry Strategy", "Financial Modelling for Startups"]
+      },
+      "investment": {
+        "title": "Investment & Finance",
+        "description": "Understand the investment landscape in Africa. Learn due diligence, deal structuring, portfolio management, and exit strategies.",
+        "programs": ["Introduction to Angel Investing", "Due Diligence Fundamentals", "Deal Structuring Workshop", "Impact Investment Framework"]
+      },
+      "leadership": {
+        "title": "Leadership & Management",
+        "description": "Develop the leadership skills needed to build and manage high-performing teams across diverse markets.",
+        "programs": ["Executive Leadership Program", "Team Building Across Cultures", "Strategic Decision Making", "Conflict Resolution for Leaders"]
+      },
+      "digital": {
+        "title": "Digital Skills",
+        "description": "Master the digital tools and strategies that drive modern businesses. From digital marketing to data analytics to product management.",
+        "programs": ["Digital Marketing Strategy", "Data Analytics for Business", "Product Management Fundamentals", "E-Commerce in African Markets"]
+      }
+    },
+    "cta": {
+      "title": "Want to be notified about upcoming programs?",
+      "subtitle": "Create a free account and we will let you know when new training opportunities are available.",
+      "button": "Get Notified"
+    },
+    "comingSoon": "Coming Soon",
+    "enrollNow": "Enroll Now",
+    "spotsAvailable": "spots available",
+    "duration": "Duration",
+    "level": "Level",
+    "format": "Format"
+  },
+
+  "aiAssistant": {
+    "title": "Smart Business Assistant",
+    "subtitle": "Your personal business assistant — helping you manage bookkeeping, emails, receipts, and tax documents, all in one place.",
+    "intro": "Running a business in Africa means juggling multiple tasks with limited resources. Our Smart Business Assistant is designed to handle the administrative work so you can focus on growing your business.",
+    "features": {
+      "bookkeeping": {
+        "title": "Bookkeeping Support",
+        "description": "Track your income, expenses, and financial transactions with simple, automated bookkeeping. Get monthly summaries and financial health reports.",
+        "highlights": ["Automatic transaction categorization", "Monthly financial summaries", "Cash flow tracking", "Multi-currency support"]
+      },
+      "emailReplies": {
+        "title": "Smart Email Replies",
+        "description": "Draft professional email responses for investor inquiries, partnership proposals, and client communications — saving you hours every week.",
+        "highlights": ["Professional tone adjustment", "Template library", "Multi-language support", "Context-aware suggestions"]
+      },
+      "receiptTracking": {
+        "title": "Receipt Tracking",
+        "description": "Snap a photo of your receipt and it is automatically categorized, stored, and ready for your accountant or tax filing.",
+        "highlights": ["Photo-to-data extraction", "Automatic categorization", "Cloud storage and backup", "Export-ready reports"]
+      },
+      "taxDocuments": {
+        "title": "Tax Document Management",
+        "description": "Organize your tax documents, track deadlines, and generate reports that simplify your tax filing across jurisdictions.",
+        "highlights": ["Document organization", "Deadline reminders", "Report generation", "Multi-jurisdiction support"]
+      }
+    },
+    "privacy": {
+      "title": "Your Data, Your Control",
+      "description": "Your financial data and documents are encrypted, stored securely, and never shared with third parties. You control who sees what — always.",
+      "points": ["End-to-end encryption", "No third-party data sharing", "Full data export at any time", "Compliant with data protection regulations"]
+    },
+    "cta": {
+      "title": "Interested in the Smart Business Assistant?",
+      "subtitle": "This feature is coming soon. Create an account to be first in line.",
+      "button": "Join the Waitlist"
+    },
+    "comingSoon": "Coming Soon",
+    "beta": "Beta"
+  },
+
+  "trendingBusinesses": {
+    "title": "Trending Business Opportunities in Africa",
+    "subtitle": "Explore the sectors driving growth across the continent — from fintech to clean energy, these are the industries where smart money and ambitious founders are building the future.",
+    "sectors": {
+      "fintech": {
+        "title": "Fintech",
+        "description": "Mobile payments, digital banking, and insurance are transforming financial access across Africa. With over 60% of the population still unbanked, fintech remains the continent's largest opportunity.",
+        "growth": "Projected $65B market by 2030"
+      },
+      "healthtech": {
+        "title": "Healthtech",
+        "description": "Telemedicine, digital diagnostics, and health insurance platforms are bridging the healthcare gap, especially in rural areas with limited access to medical facilities.",
+        "growth": "Growing at 15% annually"
+      },
+      "agritech": {
+        "title": "Agritech",
+        "description": "Smart farming, supply chain optimization, and market access platforms are helping smallholder farmers increase yields and connect directly with buyers.",
+        "growth": "Africa feeds 60% of world's arable land"
+      },
+      "ecommerce": {
+        "title": "E-Commerce & Logistics",
+        "description": "Last-mile delivery, digital marketplaces, and cross-border trade platforms are unlocking Africa's $1.2 trillion consumer market.",
+        "growth": "$75B projected e-commerce by 2025"
+      },
+      "edtech": {
+        "title": "Edtech",
+        "description": "Online learning, skills development, and vocational training platforms are addressing the education gap for Africa's young, fast-growing population.",
+        "growth": "40% of Africa's population is under 15"
+      },
+      "cleanEnergy": {
+        "title": "Clean Energy",
+        "description": "Solar home systems, mini-grids, and clean cooking solutions are addressing Africa's energy access challenge while creating massive business opportunities.",
+        "growth": "600M people lack electricity access"
+      }
+    },
+    "cta": {
+      "title": "See an opportunity?",
+      "subtitle": "Join AfroConnect to connect with founders and investors building in these sectors.",
+      "button": "Join the Network"
+    }
+  },
+
+  "economicDevelopments": {
+    "title": "Economic Developments in Africa",
+    "subtitle": "Key economic trends, trade agreements, and demographic shifts that are shaping the future of business on the African continent.",
+    "items": {
+      "afcfta": {
+        "title": "African Continental Free Trade Area (AfCFTA)",
+        "description": "The world's largest free trade area by number of countries. AfCFTA aims to create a single continental market for goods and services, boosting intra-African trade by 52% by eliminating import duties.",
+        "impact": "Opens a combined GDP of $3.4 trillion across 54 countries"
+      },
+      "digitalInfrastructure": {
+        "title": "Digital Infrastructure Expansion",
+        "description": "Undersea cables, 5G rollouts, and data center investments are transforming Africa's digital landscape. Internet penetration is growing at 20% annually across the continent.",
+        "impact": "Over 700 million internet users projected by 2030"
+      },
+      "youthDemographics": {
+        "title": "Youth Demographics Advantage",
+        "description": "Africa has the world's youngest population with a median age of 19. By 2050, one in four people on Earth will be African, creating an unprecedented consumer and talent market.",
+        "impact": "1.7 billion working-age Africans by 2030"
+      },
+      "startupEcosystem": {
+        "title": "Startup Ecosystem Growth",
+        "description": "African startups raised over $5 billion in 2022. Tech hubs in Lagos, Nairobi, Cairo, and Cape Town are producing unicorns and attracting global venture capital at an accelerating rate.",
+        "impact": "Over 700 active tech hubs across the continent"
+      },
+      "urbanization": {
+        "title": "Infrastructure & Urbanization",
+        "description": "Africa is urbanizing faster than any other continent. This creates massive opportunities in construction, real estate, transportation, and urban services across rapidly growing cities.",
+        "impact": "African cities will add 950 million people by 2050"
+      },
+      "regionalBlocs": {
+        "title": "Regional Economic Blocs",
+        "description": "Economic communities like ECOWAS, EAC, and SADC are strengthening regional integration, reducing trade barriers, and creating larger markets for businesses to operate in.",
+        "impact": "Intra-African trade growing at 8% annually"
+      }
+    },
+    "cta": {
+      "title": "Position Yourself for Growth",
+      "subtitle": "Join AfroConnect to connect with the people and opportunities shaping Africa's economic future.",
+      "button": "Get Started Free"
+    }
+  },
+
+  "labels": {
+    "whatInvestorsLookFor": "What Investors Look For",
+    "whatThisMeans": "What This Means",
+    "realWorldExample": "Real-World Example",
+    "programs": "Programs",
+    "step": "Step"
   }
 }

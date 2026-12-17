@@ -10,8 +10,9 @@ import { useTranslation } from '@/lib/i18n/LanguageContext'
 const navItems: { label: string; labelKey?: string; href: string }[] = [
   { label: 'Home', labelKey: 'nav.home', href: '/' },
   { label: 'How It Works', labelKey: 'nav.howItWorks', href: '/how-it-works' },
-  { label: 'Explore', labelKey: 'nav.explore', href: '/explore' },
+  { label: 'Learn', labelKey: 'nav.learn', href: '/learn' },
   { label: 'Events', labelKey: 'nav.events', href: '/events/browse' },
+  { label: 'Blog', labelKey: 'nav.blog', href: '/blog' },
   { label: 'About', labelKey: 'nav.about', href: '/about' },
 ]
 

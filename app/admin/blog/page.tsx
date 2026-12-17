@@ -1,0 +1,536 @@
+'use client'
+
+import { useEffect, useState, useCallback } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import { rpc, describeError } from '@/lib/admin'
+import {
+  BookOpen,
+  Edit3,
+  Eye,
+  Lightbulb,
+  Newspaper,
+  Plus,
+  RefreshCw,
+  Search,
+  Star,
+  Trash2,
+  TrendingUp,
+  X,
+} from 'lucide-react'
+
+interface BlogPost {
+  id: string
+  title: string
+  slug: string
+  category: string
+  excerpt: string
+  content?: string
+  author_name: string
+  cover_image_url?: string
+  read_time: string
+  featured: boolean
+  status: string
+  published_at: string | null
+  created_at: string
+  updated_at: string
+}
+
+const categoryLabels: Record<string, string> = {
+  successStories: 'Success Stories',
+  insights: 'Insights',
+  tips: 'Tips & Advice',
+  news: 'Platform News',
+}
+
+const categoryIcons: Record<string, typeof Star> = {
+  successStories: Star,
+  insights: Lightbulb,
+  tips: TrendingUp,
+  news: Newspaper,
+}
+
+const statusColors: Record<string, string> = {
+  draft: 'bg-yellow-100 text-yellow-800',
+  published: 'bg-green-100 text-green-800',
+  archived: 'bg-gray-100 text-gray-700',
+}
+
+const EMPTY_FORM = {
+  title: '',
+  category: 'successStories',
+  excerpt: '',
+  content: '',
+  author_name: 'AfroConnect Team',
+  read_time: '5 min read',
+  featured: false,
+  status: 'draft',
+}
+
+export default function AdminBlogPage() {
+  const [posts, setPosts] = useState<BlogPost[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
+  const [search, setSearch] = useState('')
+  const [filterStatus, setFilterStatus] = useState<string>('all')
+  const [showEditor, setShowEditor] = useState(false)
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null)
+  const [form, setForm] = useState(EMPTY_FORM)
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
+  const supabase = createClient()
+
+  const fetchPosts = useCallback(async () => {
+    setRefreshing(true)
+    setError(null)
+    try {
+      const data = await rpc<BlogPost[]>('admin_list_blog_posts')
+      setPosts(data || [])
+    } catch (err: any) {
+      setError(describeError(err))
+    } finally {
+      setLoading(false)
+      setRefreshing(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchPosts()
+  }, [fetchPosts])
+
+  const openCreate = () => {
+    setEditingPost(null)
+    setForm(EMPTY_FORM)
+    setSaveError(null)
+    setShowEditor(true)
+  }
+
+  const openEdit = async (post: BlogPost) => {
+    setSaveError(null)
+    try {
+      const data = await rpc<BlogPost[]>('admin_get_blog_post', { p_post_id: post.id })
+      const full = data?.[0]
+      if (full) {
+        setEditingPost(full)
+        setForm({
+          title: full.title,
+          category: full.category,
+          excerpt: full.excerpt,
+          content: full.content || '',
+          author_name: full.author_name,
+          read_time: full.read_time,
+          featured: full.featured,
+          status: full.status,
+        })
+        setShowEditor(true)
+      }
+    } catch (err: any) {
+      setError(describeError(err))
+    }
+  }
+
+  const handleSave = async () => {
+    if (!form.title.trim() || !form.excerpt.trim()) {
+      setSaveError('Title and excerpt are required.')
+      return
+    }
+    setSaving(true)
+    setSaveError(null)
+    try {
+      if (editingPost) {
+        await rpc('admin_update_blog_post', {
+          p_post_id: editingPost.id,
+          p_title: form.title,
+          p_category: form.category,
+          p_excerpt: form.excerpt,
+          p_content: form.content,
+          p_author_name: form.author_name,
+          p_read_time: form.read_time,
+          p_featured: form.featured,
+          p_status: form.status,
+        })
+      } else {
+        await rpc('admin_create_blog_post', {
+          p_title: form.title,
+          p_category: form.category,
+          p_excerpt: form.excerpt,
+          p_content: form.content,
+          p_author_name: form.author_name,
+          p_read_time: form.read_time,
+          p_featured: form.featured,
+          p_status: form.status,
+        })
+      }
+      setShowEditor(false)
+      fetchPosts()
+    } catch (err: any) {
+      setSaveError(describeError(err))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleDelete = async (post: BlogPost) => {
+    if (!confirm(`Delete "${post.title}"? This cannot be undone.`)) return
+    try {
+      await rpc('admin_delete_blog_post', { p_post_id: post.id })
+      fetchPosts()
+    } catch (err: any) {
+      setError(describeError(err))
+    }
+  }
+
+  const togglePublish = async (post: BlogPost) => {
+    const newStatus = post.status === 'published' ? 'draft' : 'published'
+    try {
+      await rpc('admin_update_blog_post', {
+        p_post_id: post.id,
+        p_status: newStatus,
+      })
+      fetchPosts()
+    } catch (err: any) {
+      setError(describeError(err))
+    }
+  }
+
+  const toggleFeatured = async (post: BlogPost) => {
+    try {
+      await rpc('admin_update_blog_post', {
+        p_post_id: post.id,
+        p_featured: !post.featured,
+      })
+      fetchPosts()
+    } catch (err: any) {
+      setError(describeError(err))
+    }
+  }
+
+  const filtered = posts.filter((p) => {
+    if (filterStatus !== 'all' && p.status !== filterStatus) return false
+    if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false
+    return true
+  })
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-600" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+            <BookOpen className="w-7 h-7 text-blue-600" />
+            Blog Management
+          </h1>
+          <p className="text-gray-500 mt-1">Create, edit and publish blog posts and stories</p>
+        </div>
+        <div className="flex gap-3">
+          <button
+            onClick={fetchPosts}
+            disabled={refreshing}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+          <button
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            New Post
+          </button>
+        </div>
+      </div>
+
+      {error && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+          {error}
+        </div>
+      )}
+
+      {/* Stats Row */}
+      <div className="grid grid-cols-4 gap-4 mb-6">
+        {[
+          { label: 'Total Posts', value: posts.length, color: 'text-blue-600' },
+          { label: 'Published', value: posts.filter(p => p.status === 'published').length, color: 'text-green-600' },
+          { label: 'Drafts', value: posts.filter(p => p.status === 'draft').length, color: 'text-yellow-600' },
+          { label: 'Featured', value: posts.filter(p => p.featured).length, color: 'text-purple-600' },
+        ].map((stat) => (
+          <div key={stat.label} className="bg-white rounded-xl border border-gray-200 p-4 text-center">
+            <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
+            <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Filters */}
+      <div className="flex gap-3 mb-6">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Search posts..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          />
+        </div>
+        <div className="flex gap-2">
+          {['all', 'published', 'draft', 'archived'].map((s) => (
+            <button
+              key={s}
+              onClick={() => setFilterStatus(s)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                filterStatus === s
+                  ? 'bg-blue-100 text-blue-700'
+                  : 'bg-white border border-gray-300 text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              {s.charAt(0).toUpperCase() + s.slice(1)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Posts Table */}
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        {filtered.length === 0 ? (
+          <div className="p-12 text-center">
+            <BookOpen className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+            <p className="text-gray-500 font-medium">No posts found</p>
+            <p className="text-gray-400 text-sm mt-1">
+              {posts.length === 0 ? 'Create your first blog post to get started.' : 'Try adjusting your filters.'}
+            </p>
+          </div>
+        ) : (
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="text-left px-6 py-3 font-semibold text-gray-600">Post</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Category</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Status</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Date</th>
+                <th className="text-right px-6 py-3 font-semibold text-gray-600">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {filtered.map((post) => {
+                const CatIcon = categoryIcons[post.category] || BookOpen
+                return (
+                  <tr key={post.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="flex items-start gap-3">
+                        {post.featured && <Star className="w-4 h-4 text-yellow-500 mt-1 shrink-0 fill-yellow-500" />}
+                        <div>
+                          <p className="font-medium text-gray-900 line-clamp-1">{post.title}</p>
+                          <p className="text-gray-400 text-xs mt-0.5 line-clamp-1">{post.excerpt}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className="inline-flex items-center gap-1.5 text-gray-600">
+                        <CatIcon className="w-3.5 h-3.5" />
+                        {categoryLabels[post.category]}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${statusColors[post.status]}`}>
+                        {post.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 text-gray-500">
+                      {post.published_at
+                        ? new Date(post.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                        : new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                      }
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          onClick={() => toggleFeatured(post)}
+                          title={post.featured ? 'Remove from featured' : 'Set as featured'}
+                          className={`p-1.5 rounded-lg transition-colors ${
+                            post.featured ? 'text-yellow-600 bg-yellow-50 hover:bg-yellow-100' : 'text-gray-400 hover:bg-gray-100'
+                          }`}
+                        >
+                          <Star className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => togglePublish(post)}
+                          title={post.status === 'published' ? 'Unpublish' : 'Publish'}
+                          className={`p-1.5 rounded-lg transition-colors ${
+                            post.status === 'published' ? 'text-green-600 bg-green-50 hover:bg-green-100' : 'text-gray-400 hover:bg-gray-100'
+                          }`}
+                        >
+                          <Eye className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => openEdit(post)}
+                          title="Edit"
+                          className="p-1.5 rounded-lg text-gray-400 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(post)}
+                          title="Delete"
+                          className="p-1.5 rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      {/* Editor Modal */}
+      {showEditor && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center pt-12 px-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl mb-12">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-bold text-gray-900">
+                {editingPost ? 'Edit Post' : 'Create New Post'}
+              </h2>
+              <button onClick={() => setShowEditor(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              {saveError && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">{saveError}</div>
+              )}
+
+              {/* Title */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                <input
+                  type="text"
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  placeholder="Enter post title..."
+                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              {/* Category + Status Row */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                  <select
+                    value={form.category}
+                    onChange={(e) => setForm({ ...form, category: e.target.value })}
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    {Object.entries(categoryLabels).map(([key, label]) => (
+                      <option key={key} value={key}>{label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                  <select
+                    value={form.status}
+                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="draft">Draft</option>
+                    <option value="published">Published</option>
+                    <option value="archived">Archived</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Author + Read Time */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Author Name</label>
+                  <input
+                    type="text"
+                    value={form.author_name}
+                    onChange={(e) => setForm({ ...form, author_name: e.target.value })}
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Read Time</label>
+                  <input
+                    type="text"
+                    value={form.read_time}
+                    onChange={(e) => setForm({ ...form, read_time: e.target.value })}
+                    placeholder="e.g. 5 min read"
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+
+              {/* Excerpt */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Excerpt *</label>
+                <textarea
+                  value={form.excerpt}
+                  onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
+                  rows={2}
+                  placeholder="Short summary shown on the blog page..."
+                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                />
+              </div>
+
+              {/* Content */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Content (HTML)</label>
+                <textarea
+                  value={form.content}
+                  onChange={(e) => setForm({ ...form, content: e.target.value })}
+                  rows={10}
+                  placeholder="<p>Write your article content here...</p>"
+                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y font-mono text-sm"
+                />
+              </div>
+
+              {/* Featured */}
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.featured}
+                  onChange={(e) => setForm({ ...form, featured: e.target.checked })}
+                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="text-sm text-gray-700 font-medium">Featured post (shown at top of blog page)</span>
+              </label>
+            </div>
+
+            {/* Footer */}
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 bg-gray-50 rounded-b-2xl">
+              <button
+                onClick={() => setShowEditor(false)}
+                className="px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleSave}
+                disabled={saving}
+                className="px-5 py-2.5 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              >
+                {saving ? 'Saving...' : editingPost ? 'Update Post' : 'Create Post'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

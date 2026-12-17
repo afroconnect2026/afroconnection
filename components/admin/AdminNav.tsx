@@ -13,7 +13,8 @@ import {
   Settings,
   Shield,
   Sparkles,
-  Activity
+  Activity,
+  BookOpen,
 } from 'lucide-react'
 import { useAdminCounts } from '@/components/admin/AdminContext'
 
@@ -66,6 +67,12 @@ export default function AdminNav({ admin }: AdminNavProps) {
       name: 'Events',
       href: '/admin/events',
       icon: Calendar,
+      roles: ['super_admin', 'moderator']
+    },
+    {
+      name: 'Blog',
+      href: '/admin/blog',
+      icon: BookOpen,
       roles: ['super_admin', 'moderator']
     },
     {

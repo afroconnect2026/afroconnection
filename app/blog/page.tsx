@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -19,66 +19,85 @@ import {
 import PublicNav from '@/components/marketing/PublicNav'
 import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
+import { createClient } from '@/lib/supabase/client'
 
-const sampleStories = [
+interface BlogPost {
+  id: string
+  title: string
+  slug: string
+  category: string
+  excerpt: string
+  author_name: string
+  read_time: string
+  featured: boolean
+  published_at: string
+}
+
+const fallbackStories: BlogPost[] = [
   {
-    id: 1,
+    id: '1',
     category: 'successStories',
     title: 'How a Lagos Startup Found Its Series A Lead Through AfroConnect',
+    slug: 'lagos-startup-series-a-afroconnect',
     excerpt: 'After months of cold outreach with no results, one founder found the right investor match within two weeks of joining the platform.',
-    author: 'AfroConnect Team',
-    date: '2026-12-10',
-    readTime: '5 min read',
+    author_name: 'AfroConnect Team',
+    published_at: '2026-12-10',
+    read_time: '5 min read',
     featured: true,
   },
   {
-    id: 2,
+    id: '2',
     category: 'insights',
     title: 'The Rise of Fintech in East Africa: What Investors Need to Know',
+    slug: 'fintech-east-africa-investors',
     excerpt: 'East Africa is becoming a hotbed for fintech innovation. Here are the trends, opportunities, and what smart investors are watching.',
-    author: 'AfroConnect Team',
-    date: '2026-12-05',
-    readTime: '8 min read',
+    author_name: 'AfroConnect Team',
+    published_at: '2026-12-05',
+    read_time: '8 min read',
     featured: false,
   },
   {
-    id: 3,
+    id: '3',
     category: 'tips',
     title: '5 Ways to Optimize Your AfroConnect Profile for Better Matches',
+    slug: 'optimize-afroconnect-profile',
     excerpt: 'Your profile is your first impression. Here are actionable tips to make sure the right people find you.',
-    author: 'AfroConnect Team',
-    date: '2026-11-28',
-    readTime: '4 min read',
+    author_name: 'AfroConnect Team',
+    published_at: '2026-11-28',
+    read_time: '4 min read',
     featured: false,
   },
   {
-    id: 4,
+    id: '4',
     category: 'successStories',
     title: 'From Kigali to London: A Cross-Border Partnership Story',
+    slug: 'kigali-london-cross-border-partnership',
     excerpt: 'Two members connected on AfroConnect and built a distribution partnership that now operates in three countries.',
-    author: 'AfroConnect Team',
-    date: '2026-11-20',
-    readTime: '6 min read',
+    author_name: 'AfroConnect Team',
+    published_at: '2026-11-20',
+    read_time: '6 min read',
     featured: false,
   },
   {
-    id: 5,
+    id: '5',
     category: 'news',
     title: 'AfroConnect Launches Bilingual Support: English and French',
+    slug: 'afroconnect-bilingual-english-french',
     excerpt: 'Our platform now supports both English and French, making it accessible to francophone Africa and beyond.',
-    author: 'AfroConnect Team',
-    date: '2026-11-17',
-    readTime: '3 min read',
+    author_name: 'AfroConnect Team',
+    published_at: '2026-11-17',
+    read_time: '3 min read',
     featured: false,
   },
   {
-    id: 6,
+    id: '6',
     category: 'insights',
     title: 'Understanding Investment Stages: A Guide for African Founders',
+    slug: 'understanding-investment-stages-african-founders',
     excerpt: 'From pre-seed to Series B — learn what investors look for at each stage and how to position your startup.',
-    author: 'AfroConnect Team',
-    date: '2026-11-10',
-    readTime: '7 min read',
+    author_name: 'AfroConnect Team',
+    published_at: '2026-11-10',
+    read_time: '7 min read',
     featured: false,
   },
 ]
@@ -102,6 +121,23 @@ function formatDate(dateStr: string, locale: string) {
 export default function BlogPage() {
   const { t, locale } = useTranslation()
   const [activeCategory, setActiveCategory] = useState('all')
+  const [stories, setStories] = useState<BlogPost[]>(fallbackStories)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    const supabase = createClient()
+    supabase
+      .from('blog_posts')
+      .select('id, title, slug, category, excerpt, author_name, read_time, featured, published_at')
+      .eq('status', 'published')
+      .order('published_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (!error && data && data.length > 0) {
+          setStories(data)
+        }
+        setLoaded(true)
+      })
+  }, [])
 
   const categories = [
     { key: 'all', label: t('blog.categories.all') },
@@ -111,8 +147,8 @@ export default function BlogPage() {
     { key: 'news', label: t('blog.categories.news') },
   ]
 
-  const featured = sampleStories.find((s) => s.featured)
-  const filteredStories = sampleStories.filter((s) => {
+  const featured = stories.find((s) => s.featured)
+  const filteredStories = stories.filter((s) => {
     if (activeCategory === 'all') return !s.featured
     return s.category === activeCategory && !s.featured
   })
@@ -170,7 +206,7 @@ export default function BlogPage() {
                 {cat.label}
                 {cat.key !== 'all' && (
                   <span className="ml-2 text-xs opacity-70">
-                    ({sampleStories.filter(s => s.category === cat.key).length})
+                    ({stories.filter(s => s.category === cat.key).length})
                   </span>
                 )}
               </button>
@@ -201,11 +237,11 @@ export default function BlogPage() {
                 <p className="text-gray-300 mb-6 leading-relaxed text-lg">{featured.excerpt}</p>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4 text-sm text-gray-400">
-                    <span>{featured.author}</span>
+                    <span>{featured.author_name}</span>
                     <span className="w-1 h-1 rounded-full bg-gray-500" />
-                    <span>{formatDate(featured.date, locale)}</span>
+                    <span>{formatDate(featured.published_at, locale)}</span>
                     <span className="w-1 h-1 rounded-full bg-gray-500" />
-                    <span>{featured.readTime}</span>
+                    <span>{featured.read_time}</span>
                   </div>
                   <span className="inline-flex items-center gap-2 text-gold-500 font-semibold text-sm group-hover:text-gold-400 transition-colors cursor-pointer">
                     {t('blog.readMore')} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -259,9 +295,9 @@ export default function BlogPage() {
                         <p className="text-sm text-gray-300 mb-4 leading-relaxed">{story.excerpt}</p>
                         <div className="flex items-center justify-between text-xs text-gray-400 pt-4 border-t border-white/5">
                           <div className="flex items-center gap-2">
-                            <span>{formatDate(story.date, locale)}</span>
+                            <span>{formatDate(story.published_at, locale)}</span>
                             <span className="w-1 h-1 rounded-full bg-gray-500" />
-                            <span>{story.readTime}</span>
+                            <span>{story.read_time}</span>
                           </div>
                           <span className="inline-flex items-center gap-1 text-gold-500 font-medium group-hover:text-gold-400 transition-colors cursor-pointer">
                             {t('blog.readMore')} <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />

@@ -33,73 +33,13 @@ interface BlogPost {
   published_at: string
 }
 
-const fallbackStories: BlogPost[] = [
-  {
-    id: '1',
-    category: 'successStories',
-    title: 'How a Lagos Startup Found Its Series A Lead Through AfroConnect',
-    slug: 'lagos-startup-series-a-afroconnect',
-    excerpt: 'After months of cold outreach with no results, one founder found the right investor match within two weeks of joining the platform.',
-    author_name: 'AfroConnect Team',
-    published_at: '2026-12-10',
-    read_time: '5 min read',
-    featured: true,
-  },
-  {
-    id: '2',
-    category: 'insights',
-    title: 'The Rise of Fintech in East Africa: What Investors Need to Know',
-    slug: 'fintech-east-africa-investors',
-    excerpt: 'East Africa is becoming a hotbed for fintech innovation. Here are the trends, opportunities, and what smart investors are watching.',
-    author_name: 'AfroConnect Team',
-    published_at: '2026-12-05',
-    read_time: '8 min read',
-    featured: false,
-  },
-  {
-    id: '3',
-    category: 'tips',
-    title: '5 Ways to Optimize Your AfroConnect Profile for Better Matches',
-    slug: 'optimize-afroconnect-profile',
-    excerpt: 'Your profile is your first impression. Here are actionable tips to make sure the right people find you.',
-    author_name: 'AfroConnect Team',
-    published_at: '2026-11-28',
-    read_time: '4 min read',
-    featured: false,
-  },
-  {
-    id: '4',
-    category: 'successStories',
-    title: 'From Kigali to London: A Cross-Border Partnership Story',
-    slug: 'kigali-london-cross-border-partnership',
-    excerpt: 'Two members connected on AfroConnect and built a distribution partnership that now operates in three countries.',
-    author_name: 'AfroConnect Team',
-    published_at: '2026-11-20',
-    read_time: '6 min read',
-    featured: false,
-  },
-  {
-    id: '5',
-    category: 'news',
-    title: 'AfroConnect Launches Bilingual Support: English and French',
-    slug: 'afroconnect-bilingual-english-french',
-    excerpt: 'Our platform now supports both English and French, making it accessible to francophone Africa and beyond.',
-    author_name: 'AfroConnect Team',
-    published_at: '2026-11-17',
-    read_time: '3 min read',
-    featured: false,
-  },
-  {
-    id: '6',
-    category: 'insights',
-    title: 'Understanding Investment Stages: A Guide for African Founders',
-    slug: 'understanding-investment-stages-african-founders',
-    excerpt: 'From pre-seed to Series B — learn what investors look for at each stage and how to position your startup.',
-    author_name: 'AfroConnect Team',
-    published_at: '2026-11-10',
-    read_time: '7 min read',
-    featured: false,
-  },
+const fallbackMeta = [
+  { id: '1', category: 'successStories', slug: 'lagos-startup-series-a-afroconnect', published_at: '2026-12-10', read_time: '5 min', featured: true },
+  { id: '2', category: 'insights', slug: 'fintech-east-africa-investors', published_at: '2026-12-05', read_time: '8 min', featured: false },
+  { id: '3', category: 'tips', slug: 'optimize-afroconnect-profile', published_at: '2026-11-28', read_time: '4 min', featured: false },
+  { id: '4', category: 'successStories', slug: 'kigali-london-cross-border-partnership', published_at: '2026-11-20', read_time: '6 min', featured: false },
+  { id: '5', category: 'news', slug: 'afroconnect-bilingual-english-french', published_at: '2026-11-17', read_time: '3 min', featured: false },
+  { id: '6', category: 'insights', slug: 'understanding-investment-stages-african-founders', published_at: '2026-11-10', read_time: '7 min', featured: false },
 ]
 
 const categoryIcons: Record<string, typeof BookOpen> = {
@@ -121,8 +61,7 @@ function formatDate(dateStr: string, locale: string) {
 export default function BlogPage() {
   const { t, locale } = useTranslation()
   const [activeCategory, setActiveCategory] = useState('all')
-  const [stories, setStories] = useState<BlogPost[]>(fallbackStories)
-  const [loaded, setLoaded] = useState(false)
+  const [dbStories, setDbStories] = useState<BlogPost[] | null>(null)
 
   useEffect(() => {
     const supabase = createClient()
@@ -133,11 +72,18 @@ export default function BlogPage() {
       .order('published_at', { ascending: false })
       .then(({ data, error }) => {
         if (!error && data && data.length > 0) {
-          setStories(data)
+          setDbStories(data)
         }
-        setLoaded(true)
       })
   }, [])
+
+  const stories: BlogPost[] = dbStories ?? fallbackMeta.map((m) => ({
+    ...m,
+    title: t(`blog.fallback.${m.id}.title`) as string,
+    excerpt: t(`blog.fallback.${m.id}.excerpt`) as string,
+    author_name: 'AfroConnect Team',
+    read_time: m.read_time,
+  }))
 
   const categories = [
     { key: 'all', label: t('blog.categories.all') },

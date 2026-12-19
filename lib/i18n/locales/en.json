@@ -893,6 +893,32 @@
       "privacy": "No spam. Unsubscribe anytime."
     },
     "noResults": "No stories in this category yet. Check back soon!",
+    "fallback": {
+      "1": {
+        "title": "How a Lagos Startup Found Its Series A Lead Through AfroConnect",
+        "excerpt": "After months of cold outreach with no results, one founder found the right investor match within two weeks of joining the platform."
+      },
+      "2": {
+        "title": "The Rise of Fintech in East Africa: What Investors Need to Know",
+        "excerpt": "East Africa is becoming a hotbed for fintech innovation. Here are the trends, opportunities, and what smart investors are watching."
+      },
+      "3": {
+        "title": "5 Ways to Optimize Your AfroConnect Profile for Better Matches",
+        "excerpt": "Your profile is your first impression. Here are actionable tips to make sure the right people find you."
+      },
+      "4": {
+        "title": "From Kigali to London: A Cross-Border Partnership Story",
+        "excerpt": "Two members connected on AfroConnect and built a distribution partnership that now operates in three countries."
+      },
+      "5": {
+        "title": "AfroConnect Launches Bilingual Support: English and French",
+        "excerpt": "Our platform now supports both English and French, making it accessible to francophone Africa and beyond."
+      },
+      "6": {
+        "title": "Understanding Investment Stages: A Guide for African Founders",
+        "excerpt": "From pre-seed to Series B — learn what investors look for at each stage and how to position your startup."
+      }
+    },
     "filterBy": "Filter by category",
     "form": {
       "title": "Share Your Story",

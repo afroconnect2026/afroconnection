@@ -893,6 +893,32 @@
       "privacy": "Pas de spam. Désabonnez-vous à tout moment."
     },
     "noResults": "Aucune histoire dans cette catégorie pour le moment. Revenez bientôt !",
+    "fallback": {
+      "1": {
+        "title": "Comment une startup de Lagos a trouvé son investisseur principal de Série A grâce à AfroConnect",
+        "excerpt": "Après des mois de démarchage à froid sans résultats, un fondateur a trouvé le bon investisseur en deux semaines sur la plateforme."
+      },
+      "2": {
+        "title": "L'essor de la Fintech en Afrique de l'Est : ce que les investisseurs doivent savoir",
+        "excerpt": "L'Afrique de l'Est devient un foyer d'innovation fintech. Voici les tendances, opportunités et ce que suivent les investisseurs avisés."
+      },
+      "3": {
+        "title": "5 façons d'optimiser votre profil AfroConnect pour de meilleures correspondances",
+        "excerpt": "Votre profil est votre première impression. Voici des conseils concrets pour que les bonnes personnes vous trouvent."
+      },
+      "4": {
+        "title": "De Kigali à Londres : une histoire de partenariat transfrontalier",
+        "excerpt": "Deux membres connectés sur AfroConnect ont construit un partenariat de distribution qui opère désormais dans trois pays."
+      },
+      "5": {
+        "title": "AfroConnect lance le support bilingue : anglais et français",
+        "excerpt": "Notre plateforme prend désormais en charge l'anglais et le français, la rendant accessible à l'Afrique francophone et au-delà."
+      },
+      "6": {
+        "title": "Comprendre les étapes d'investissement : un guide pour les fondateurs africains",
+        "excerpt": "Du pré-amorçage à la Série B — apprenez ce que les investisseurs recherchent à chaque étape et comment positionner votre startup."
+      }
+    },
     "filterBy": "Filtrer par catégorie",
     "form": {
       "title": "Partagez votre histoire",

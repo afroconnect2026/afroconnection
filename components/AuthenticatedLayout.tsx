@@ -15,6 +15,7 @@ import {
   MessageCircle,
   Briefcase,
   Calendar,
+  PenSquare,
   User,
   Users,
   Settings,
@@ -47,6 +48,7 @@ export default function AuthenticatedLayout({ children }: AuthenticatedLayoutPro
     { name: t('nav.messages'), href: '/messages', icon: MessageCircle },
     { name: t('nav.opportunities'), href: '/opportunities', icon: Briefcase },
     { name: t('nav.events'), href: '/events', icon: Calendar },
+    { name: t('nav.myPosts'), href: '/blog/my-posts', icon: PenSquare },
     { name: t('nav.profile'), href: '/profile', icon: User },
     { name: t('nav.settings'), href: '/settings', icon: Settings },
   ]

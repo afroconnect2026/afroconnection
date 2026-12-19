@@ -6,10 +6,14 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ArrowLeft,
+  BadgeCheck,
+  Building2,
   ChevronRight,
   Image as ImageIcon,
   Loader2,
   Save,
+  Shield,
+  User,
   X,
 } from 'lucide-react'
 import PublicNav from '@/components/marketing/PublicNav'
@@ -17,6 +21,14 @@ import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import toast from 'react-hot-toast'
+
+interface UserProfile {
+  full_name: string
+  avatar_url: string | null
+  user_type: string | null
+  company_name: string | null
+  is_verified: boolean
+}
 
 const FORBIDDEN_WORDS = [
   'kill', 'murder', 'rape', 'porn', 'sex', 'nude', 'naked', 'violence',
@@ -28,14 +40,22 @@ function containsForbiddenContent(text: string): boolean {
   return FORBIDDEN_WORDS.some((w) => lower.includes(w))
 }
 
+const userTypeLabels: Record<string, { en: string; fr: string }> = {
+  entrepreneur: { en: 'Entrepreneur', fr: 'Entrepreneur' },
+  investor: { en: 'Investor', fr: 'Investisseur' },
+  professional: { en: 'Professional', fr: 'Professionnel' },
+  company: { en: 'Company', fr: 'Entreprise' },
+}
+
 export default function EditBlogPost() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const router = useRouter()
   const params = useParams()
   const postId = params.id as string
   const supabase = createClient()
 
   const [userId, setUserId] = useState<string | null>(null)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -55,6 +75,14 @@ export default function EditBlogPost() {
         return
       }
       setUserId(user.id)
+
+      const { data: p } = await supabase
+        .from('profiles')
+        .select('full_name, avatar_url, user_type, company_name, is_verified')
+        .eq('id', user.id)
+        .single()
+
+      if (p) setProfile(p as UserProfile)
 
       const { data, error } = await supabase
         .from('blog_posts')
@@ -180,6 +208,10 @@ export default function EditBlogPost() {
     )
   }
 
+  const authorTypeLabel = profile?.user_type
+    ? userTypeLabels[profile.user_type]?.[locale as 'en' | 'fr'] || profile.user_type
+    : null
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-navy-900 via-navy-800 to-primary-900">
       <PublicNav />
@@ -210,6 +242,39 @@ export default function EditBlogPost() {
             {t('blog.edit.title')}
           </h1>
           <p className="text-gray-400 mb-8">{t('blog.edit.subtitle')}</p>
+
+          {/* Author Identity Preview */}
+          {profile && (
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 mb-6">
+              <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-3">
+                {locale === 'fr' ? 'Publication en tant que' : 'Publishing as'}
+              </p>
+              <div className="flex items-center gap-4">
+                {profile.avatar_url ? (
+                  <img src={profile.avatar_url} alt={profile.full_name} className="w-12 h-12 rounded-full object-cover border-2 border-gold-500/30 shrink-0" />
+                ) : (
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500/20 to-primary-500/20 border border-white/20 flex items-center justify-center text-white font-bold text-lg shrink-0">
+                    {profile.full_name.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-white font-semibold">{profile.full_name}</span>
+                    {profile.is_verified && <BadgeCheck className="w-4 h-4 text-blue-400" />}
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-gray-400 mt-0.5">
+                    {authorTypeLabel && <span className="inline-flex items-center gap-1"><User className="w-3 h-3" />{authorTypeLabel}</span>}
+                    {profile.company_name && (
+                      <>
+                        <span className="w-1 h-1 rounded-full bg-gray-500" />
+                        <span className="inline-flex items-center gap-1"><Building2 className="w-3 h-3" />{profile.company_name}</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
             {/* Post Title */}
@@ -246,30 +311,16 @@ export default function EditBlogPost() {
               {coverUrl ? (
                 <div className="relative rounded-xl overflow-hidden mb-2">
                   <img src={coverUrl} alt="Cover" className="w-full h-48 object-cover" />
-                  <button
-                    onClick={() => setCoverUrl(null)}
-                    className="absolute top-2 right-2 p-1.5 bg-black/60 rounded-full text-white hover:bg-black/80"
-                  >
+                  <button onClick={() => setCoverUrl(null)} className="absolute top-2 right-2 p-1.5 bg-black/60 rounded-full text-white hover:bg-black/80">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
                 <label className="flex items-center justify-center gap-3 px-4 py-8 rounded-xl border-2 border-dashed border-white/20 text-gray-400 hover:border-gold-500/50 hover:text-gold-500 cursor-pointer transition-all">
-                  {uploading ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                  ) : (
-                    <>
-                      <ImageIcon className="w-5 h-5" />
-                      <span className="text-sm">{t('blog.create.uploadImage')}</span>
-                    </>
+                  {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
+                    <><ImageIcon className="w-5 h-5" /><span className="text-sm">{t('blog.create.uploadImage')}</span></>
                   )}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="hidden"
-                    disabled={uploading}
-                  />
+                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" disabled={uploading} />
                 </label>
               )}
               <p className="text-xs text-gray-500 mt-1">{t('blog.create.imageHint')}</p>
@@ -301,17 +352,17 @@ export default function EditBlogPost() {
               />
             </div>
 
-            {/* Moderation Notice */}
+            {/* Notice */}
             <div className="bg-gold-500/10 border border-gold-500/20 rounded-xl p-4">
-              <p className="text-sm text-gold-400">{t('blog.edit.moderationResubmit')}</p>
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-gold-500 shrink-0" />
+                <p className="text-sm text-gold-400">{t('blog.edit.moderationResubmit')}</p>
+              </div>
             </div>
 
             {/* Actions */}
             <div className="flex items-center justify-between pt-4">
-              <Link
-                href="/blog/my-posts"
-                className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
-              >
+              <Link href="/blog/my-posts" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
                 <ArrowLeft className="w-4 h-4" />
                 {t('common.cancel')}
               </Link>
@@ -320,11 +371,7 @@ export default function EditBlogPost() {
                 disabled={submitting || !title.trim() || !excerpt.trim() || !content.trim()}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 font-bold hover:shadow-lg hover:shadow-gold-500/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               >
-                {submitting ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Save className="w-4 h-4" />
-                )}
+                {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {submitting ? t('blog.edit.updating') : t('blog.edit.update')}
               </button>
             </div>

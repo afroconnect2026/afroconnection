@@ -6,10 +6,15 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ArrowLeft,
+  BadgeCheck,
+  Building2,
   ChevronRight,
+  Eye,
   Image as ImageIcon,
   Loader2,
   Send,
+  Shield,
+  User,
   X,
 } from 'lucide-react'
 import PublicNav from '@/components/marketing/PublicNav'
@@ -17,6 +22,14 @@ import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import toast from 'react-hot-toast'
+
+interface UserProfile {
+  full_name: string
+  avatar_url: string | null
+  user_type: string | null
+  company_name: string | null
+  is_verified: boolean
+}
 
 const FORBIDDEN_WORDS = [
   'kill', 'murder', 'rape', 'porn', 'sex', 'nude', 'naked', 'violence',
@@ -28,12 +41,20 @@ function containsForbiddenContent(text: string): boolean {
   return FORBIDDEN_WORDS.some((w) => lower.includes(w))
 }
 
+const userTypeLabels: Record<string, { en: string; fr: string }> = {
+  entrepreneur: { en: 'Entrepreneur', fr: 'Entrepreneur' },
+  investor: { en: 'Investor', fr: 'Investisseur' },
+  professional: { en: 'Professional', fr: 'Professionnel' },
+  company: { en: 'Company', fr: 'Entreprise' },
+}
+
 export default function CreateBlogPost() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const router = useRouter()
   const supabase = createClient()
 
   const [userId, setUserId] = useState<string | null>(null)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -45,14 +66,33 @@ export default function CreateBlogPost() {
   const [coverUrl, setCoverUrl] = useState<string | null>(null)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    const load = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
       if (!user) {
         router.push('/auth/login')
-      } else {
-        setUserId(user.id)
+        return
       }
+      setUserId(user.id)
+
+      const { data: p } = await supabase
+        .from('profiles')
+        .select('full_name, avatar_url, user_type, company_name, is_verified')
+        .eq('id', user.id)
+        .single()
+
+      if (p) setProfile(p as UserProfile)
+
+      if (!p?.full_name) {
+        toast.error(locale === 'fr'
+          ? 'Veuillez compléter votre profil avant de publier.'
+          : 'Please complete your profile before posting.')
+        router.push('/profile')
+        return
+      }
+
       setLoading(false)
-    })
+    }
+    load()
   }, [])
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -71,7 +111,7 @@ export default function CreateBlogPost() {
     const ext = file.name.split('.').pop()
     const path = `blog/${userId}/${Date.now()}.${ext}`
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('public-uploads')
       .upload(path, file)
 
@@ -102,7 +142,7 @@ export default function CreateBlogPost() {
 
     setSubmitting(true)
     try {
-      const { data, error } = await supabase.rpc('user_create_blog_post', {
+      const { error } = await supabase.rpc('user_create_blog_post', {
         p_title: title.trim(),
         p_category: category,
         p_excerpt: excerpt.trim(),
@@ -133,6 +173,10 @@ export default function CreateBlogPost() {
     )
   }
 
+  const authorTypeLabel = profile?.user_type
+    ? userTypeLabels[profile.user_type]?.[locale as 'en' | 'fr'] || profile.user_type
+    : null
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-navy-900 via-navy-800 to-primary-900">
       <PublicNav />
@@ -144,6 +188,8 @@ export default function CreateBlogPost() {
             <Link href="/" className="hover:text-white transition-colors">{t('breadcrumbs.home')}</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/blog" className="hover:text-white transition-colors">{t('breadcrumbs.blog')}</Link>
+            <ChevronRight className="w-3 h-3" />
+            <Link href="/blog/my-posts" className="hover:text-white transition-colors">{t('blog.myPosts.title')}</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-white font-medium">{t('blog.create.title')}</span>
           </nav>
@@ -161,6 +207,54 @@ export default function CreateBlogPost() {
             {t('blog.create.title')}
           </h1>
           <p className="text-gray-400 mb-8">{t('blog.create.subtitle')}</p>
+
+          {/* Author Identity Preview */}
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-5 mb-6">
+            <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-3">
+              {locale === 'fr' ? 'Publication en tant que' : 'Publishing as'}
+            </p>
+            <div className="flex items-center gap-4">
+              {profile?.avatar_url ? (
+                <img
+                  src={profile.avatar_url}
+                  alt={profile.full_name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-gold-500/30 shrink-0"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500/20 to-primary-500/20 border border-white/20 flex items-center justify-center text-white font-bold text-lg shrink-0">
+                  {profile?.full_name?.charAt(0).toUpperCase() || '?'}
+                </div>
+              )}
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-white font-semibold">{profile?.full_name}</span>
+                  {profile?.is_verified && <BadgeCheck className="w-4 h-4 text-blue-400" />}
+                </div>
+                <div className="flex items-center gap-2 text-sm text-gray-400 mt-0.5">
+                  {authorTypeLabel && (
+                    <span className="inline-flex items-center gap-1">
+                      <User className="w-3 h-3" />
+                      {authorTypeLabel}
+                    </span>
+                  )}
+                  {profile?.company_name && (
+                    <>
+                      <span className="w-1 h-1 rounded-full bg-gray-500" />
+                      <span className="inline-flex items-center gap-1">
+                        <Building2 className="w-3 h-3" />
+                        {profile.company_name}
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+            <p className="text-xs text-gray-500 mt-3">
+              {locale === 'fr'
+                ? 'Ces informations apparaîtront sur votre article publié.'
+                : 'This information will appear on your published post.'}
+            </p>
+          </div>
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
             {/* Post Title */}
@@ -252,15 +346,26 @@ export default function CreateBlogPost() {
               />
             </div>
 
-            {/* Moderation Notice */}
-            <div className="bg-gold-500/10 border border-gold-500/20 rounded-xl p-4">
-              <p className="text-sm text-gold-400">{t('blog.create.moderationNotice')}</p>
+            {/* Moderation + Guidelines Notice */}
+            <div className="bg-gold-500/10 border border-gold-500/20 rounded-xl p-4 space-y-2">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-gold-500 shrink-0" />
+                <p className="text-sm text-gold-400 font-medium">
+                  {locale === 'fr' ? 'Directives de publication' : 'Publishing Guidelines'}
+                </p>
+              </div>
+              <p className="text-sm text-gold-400/80">{t('blog.create.moderationNotice')}</p>
+              <ul className="text-xs text-gold-400/60 space-y-1 ml-6 list-disc">
+                <li>{locale === 'fr' ? 'Votre nom, photo et rôle apparaîtront sur l\'article' : 'Your name, photo, and role will appear on the post'}</li>
+                <li>{locale === 'fr' ? 'Le contenu violent, sexuel ou offensant est interdit' : 'Violent, sexual, or offensive content is prohibited'}</li>
+                <li>{locale === 'fr' ? 'Les articles sont examinés avant publication' : 'Posts are reviewed before publishing'}</li>
+              </ul>
             </div>
 
             {/* Actions */}
             <div className="flex items-center justify-between pt-4">
               <Link
-                href="/blog"
+                href="/blog/my-posts"
                 className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

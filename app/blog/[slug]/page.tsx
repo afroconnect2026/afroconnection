@@ -6,12 +6,16 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ArrowLeft,
+  ArrowRight,
+  BadgeCheck,
   BookOpen,
+  Building2,
   Calendar,
   ChevronRight,
   Clock,
   Lightbulb,
   Newspaper,
+  Share2,
   Star,
   TrendingUp,
   User,
@@ -20,6 +24,7 @@ import PublicNav from '@/components/marketing/PublicNav'
 import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
+import toast from 'react-hot-toast'
 
 interface BlogPost {
   id: string
@@ -29,6 +34,11 @@ interface BlogPost {
   excerpt: string
   content: string
   author_name: string
+  author_avatar_url: string | null
+  author_user_type: string | null
+  author_company: string | null
+  author_is_verified: boolean
+  user_id: string | null
   cover_image_url: string | null
   read_time: string
   featured: boolean
@@ -40,6 +50,13 @@ const categoryIcons: Record<string, typeof BookOpen> = {
   insights: Lightbulb,
   tips: TrendingUp,
   news: Newspaper,
+}
+
+const userTypeLabels: Record<string, { en: string; fr: string }> = {
+  entrepreneur: { en: 'Entrepreneur', fr: 'Entrepreneur' },
+  investor: { en: 'Investor', fr: 'Investisseur' },
+  professional: { en: 'Professional', fr: 'Professionnel' },
+  company: { en: 'Company', fr: 'Entreprise' },
 }
 
 function formatDate(dateStr: string, locale: string) {
@@ -63,28 +80,43 @@ export default function BlogDetailPage() {
 
     supabase
       .from('blog_posts')
-      .select('id, title, slug, category, excerpt, content, author_name, cover_image_url, read_time, featured, published_at')
+      .select('id, title, slug, category, excerpt, content, author_name, author_avatar_url, author_user_type, author_company, author_is_verified, user_id, cover_image_url, read_time, featured, published_at')
       .eq('slug', slug)
       .eq('status', 'published')
       .single()
       .then(({ data, error }) => {
         if (!error && data) {
-          setPost(data)
+          setPost(data as BlogPost)
           supabase
             .from('blog_posts')
-            .select('id, title, slug, category, excerpt, author_name, read_time, featured, published_at')
+            .select('id, title, slug, category, excerpt, author_name, author_avatar_url, author_user_type, author_company, author_is_verified, user_id, read_time, featured, published_at')
             .eq('status', 'published')
             .eq('category', data.category)
             .neq('id', data.id)
             .order('published_at', { ascending: false })
             .limit(3)
             .then(({ data: related }) => {
-              if (related) setRelatedPosts(related as any)
+              if (related) setRelatedPosts(related as BlogPost[])
             })
         }
         setLoading(false)
       })
   }, [slug])
+
+  const isAdminPost = !post?.user_id
+  const authorTypeLabel = post?.author_user_type
+    ? userTypeLabels[post.author_user_type]?.[locale as 'en' | 'fr'] || post.author_user_type
+    : null
+
+  const handleShare = async () => {
+    const url = window.location.href
+    if (navigator.share) {
+      await navigator.share({ title: post?.title, url })
+    } else {
+      await navigator.clipboard.writeText(url)
+      toast.success(locale === 'fr' ? 'Lien copié !' : 'Link copied!')
+    }
+  }
 
   if (loading) {
     return (
@@ -145,7 +177,7 @@ export default function BlogDetailPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          {/* Category + Meta */}
+          {/* Category + Featured */}
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/10 text-gold-500 text-xs font-semibold uppercase tracking-wider">
               <CatIcon className="w-3.5 h-3.5" />
@@ -160,22 +192,96 @@ export default function BlogDetailPage() {
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-8 leading-tight">
             {post.title}
           </h1>
 
-          {/* Author + Date + Read Time */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-8 pb-8 border-b border-white/10">
-            <span className="inline-flex items-center gap-2">
-              <User className="w-4 h-4" />
-              {post.author_name}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
+          {/* Author Card — Professional Identity */}
+          <div className="flex items-center justify-between mb-8 pb-8 border-b border-white/10">
+            <div className="flex items-center gap-4">
+              {/* Avatar */}
+              {isAdminPost ? (
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary-500 to-gold-500 flex items-center justify-center text-white font-bold text-lg shrink-0">
+                  A
+                </div>
+              ) : post.author_avatar_url ? (
+                <img
+                  src={post.author_avatar_url}
+                  alt={post.author_name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-gold-500/30 shrink-0"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500/20 to-primary-500/20 border border-white/20 flex items-center justify-center text-white font-bold text-lg shrink-0">
+                  {post.author_name.charAt(0).toUpperCase()}
+                </div>
+              )}
+
+              {/* Author Info */}
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-white font-semibold text-base">
+                    {isAdminPost ? 'AfroConnect Team' : post.author_name}
+                  </span>
+                  {(isAdminPost || post.author_is_verified) && (
+                    <BadgeCheck className="w-4 h-4 text-blue-400" />
+                  )}
+                </div>
+                <div className="flex items-center gap-2 text-sm text-gray-400 mt-0.5">
+                  {isAdminPost ? (
+                    <span>{locale === 'fr' ? 'Publication officielle' : 'Official Publication'}</span>
+                  ) : (
+                    <>
+                      {authorTypeLabel && (
+                        <span className="inline-flex items-center gap-1">
+                          <User className="w-3 h-3" />
+                          {authorTypeLabel}
+                        </span>
+                      )}
+                      {post.author_company && (
+                        <>
+                          <span className="w-1 h-1 rounded-full bg-gray-500" />
+                          <span className="inline-flex items-center gap-1">
+                            <Building2 className="w-3 h-3" />
+                            {post.author_company}
+                          </span>
+                        </>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Meta + Share */}
+            <div className="flex items-center gap-4">
+              <div className="hidden sm:flex items-center gap-4 text-sm text-gray-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5" />
+                  {formatDate(post.published_at, locale)}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  {post.read_time}
+                </span>
+              </div>
+              <button
+                onClick={handleShare}
+                className="p-2 rounded-lg text-gray-400 hover:bg-white/10 hover:text-gold-500 transition-colors"
+                title="Share"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile meta */}
+          <div className="sm:hidden flex items-center gap-4 text-sm text-gray-400 mb-6">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5" />
               {formatDate(post.published_at, locale)}
             </span>
-            <span className="inline-flex items-center gap-2">
-              <Clock className="w-4 h-4" />
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5" />
               {post.read_time}
             </span>
           </div>
@@ -208,8 +314,48 @@ export default function BlogDetailPage() {
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
+          {/* Author Bio Card (for user posts) */}
+          {!isAdminPost && (
+            <div className="mt-12 bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div className="flex items-center gap-4">
+                {post.author_avatar_url ? (
+                  <img
+                    src={post.author_avatar_url}
+                    alt={post.author_name}
+                    className="w-16 h-16 rounded-full object-cover border-2 border-gold-500/30 shrink-0"
+                  />
+                ) : (
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-gold-500/20 to-primary-500/20 border border-white/20 flex items-center justify-center text-white font-bold text-xl shrink-0">
+                    {post.author_name.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-1">
+                    {locale === 'fr' ? 'Écrit par' : 'Written by'}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <span className="text-white font-bold text-lg">{post.author_name}</span>
+                    {post.author_is_verified && <BadgeCheck className="w-4.5 h-4.5 text-blue-400" />}
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-gray-400 mt-1">
+                    {authorTypeLabel && <span>{authorTypeLabel}</span>}
+                    {post.author_company && (
+                      <>
+                        <span className="w-1 h-1 rounded-full bg-gray-500" />
+                        <span>{post.author_company}</span>
+                      </>
+                    )}
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {locale === 'fr' ? 'Membre AfroConnect' : 'AfroConnect Member'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Back to Blog */}
-          <div className="mt-12 pt-8 border-t border-white/10">
+          <div className="mt-10 pt-8 border-t border-white/10">
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 text-gold-500 hover:text-gold-400 font-medium transition-colors"
@@ -229,6 +375,7 @@ export default function BlogDetailPage() {
             <div className="grid sm:grid-cols-3 gap-6">
               {relatedPosts.map((rp) => {
                 const Icon = categoryIcons[rp.category] || BookOpen
+                const rpIsAdmin = !rp.user_id
                 return (
                   <Link
                     key={rp.id}
@@ -240,7 +387,18 @@ export default function BlogDetailPage() {
                       <span className="text-gold-500 text-xs font-semibold uppercase">{t(`blog.categories.${rp.category}`)}</span>
                     </div>
                     <h3 className="text-white font-bold mb-2 group-hover:text-gold-100 transition-colors line-clamp-2">{rp.title}</h3>
-                    <p className="text-gray-400 text-sm line-clamp-2">{rp.excerpt}</p>
+                    <p className="text-gray-400 text-sm line-clamp-2 mb-4">{rp.excerpt}</p>
+                    <div className="flex items-center gap-2 mt-auto">
+                      {rpIsAdmin ? (
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary-500 to-gold-500 flex items-center justify-center text-white text-xs font-bold shrink-0">A</div>
+                      ) : rp.author_avatar_url ? (
+                        <img src={rp.author_avatar_url} alt="" className="w-6 h-6 rounded-full object-cover shrink-0" />
+                      ) : (
+                        <div className="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center text-white text-xs font-bold shrink-0">{rp.author_name.charAt(0)}</div>
+                      )}
+                      <span className="text-xs text-gray-400 truncate">{rpIsAdmin ? 'AfroConnect Team' : rp.author_name}</span>
+                      {(rpIsAdmin || rp.author_is_verified) && <BadgeCheck className="w-3 h-3 text-blue-400 shrink-0" />}
+                    </div>
                   </Link>
                 )
               })}

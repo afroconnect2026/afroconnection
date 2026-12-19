@@ -19,31 +19,47 @@ ALTER TABLE blog_posts
   ADD COLUMN IF NOT EXISTS moderated_by UUID REFERENCES admin_users(id) ON DELETE SET NULL,
   ADD COLUMN IF NOT EXISTS moderated_at TIMESTAMPTZ;
 
--- 4. Index on user_id
+-- 4. Add author profile fields (denormalized for display)
+ALTER TABLE blog_posts
+  ADD COLUMN IF NOT EXISTS author_avatar_url TEXT,
+  ADD COLUMN IF NOT EXISTS author_user_type TEXT,
+  ADD COLUMN IF NOT EXISTS author_company TEXT,
+  ADD COLUMN IF NOT EXISTS author_is_verified BOOLEAN DEFAULT false;
+
+-- 5. Index on user_id
 CREATE INDEX IF NOT EXISTS idx_blog_posts_user_id ON blog_posts(user_id);
 
--- 5. RLS: users can read their own posts (any status)
+-- 6. RLS: users can read their own posts (any status)
+DROP POLICY IF EXISTS "Users can read own blog posts" ON blog_posts;
 CREATE POLICY "Users can read own blog posts"
   ON blog_posts FOR SELECT
   USING (user_id = auth.uid());
 
--- 6. RLS: users can insert their own posts
+-- 7. RLS: users can insert their own posts
+DROP POLICY IF EXISTS "Users can create blog posts" ON blog_posts;
 CREATE POLICY "Users can create blog posts"
   ON blog_posts FOR INSERT
   WITH CHECK (user_id = auth.uid());
 
--- 7. RLS: users can update their own non-published posts
+-- 8. RLS: users can update their own non-published posts
+DROP POLICY IF EXISTS "Users can update own draft posts" ON blog_posts;
 CREATE POLICY "Users can update own draft posts"
   ON blog_posts FOR UPDATE
   USING (user_id = auth.uid() AND status IN ('draft', 'rejected'))
   WITH CHECK (user_id = auth.uid() AND status IN ('draft', 'pending_review'));
 
--- 8. RLS: users can delete their own draft/rejected posts
+-- 9. RLS: users can delete their own draft/rejected posts
+DROP POLICY IF EXISTS "Users can delete own draft posts" ON blog_posts;
 CREATE POLICY "Users can delete own draft posts"
   ON blog_posts FOR DELETE
   USING (user_id = auth.uid() AND status IN ('draft', 'rejected'));
 
--- 9. Function: user creates a blog post (goes to pending_review)
+-- ============================================
+-- USER RPC FUNCTIONS
+-- ============================================
+
+-- 10. Function: user creates a blog post (goes to pending_review)
+--     Stores author profile snapshot so posts always show correct identity
 CREATE OR REPLACE FUNCTION user_create_blog_post(
   p_title TEXT,
   p_category TEXT,
@@ -57,20 +73,34 @@ DECLARE
   v_post_id UUID;
   v_slug TEXT;
   v_author TEXT;
+  v_avatar TEXT;
+  v_user_type TEXT;
+  v_company TEXT;
+  v_verified BOOLEAN;
 BEGIN
   v_user_id := auth.uid();
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'Authentication required';
   END IF;
 
-  SELECT full_name INTO v_author FROM profiles WHERE id = v_user_id;
-  IF v_author IS NULL THEN v_author := 'Community Member'; END IF;
+  -- Get full author profile for identity display
+  SELECT full_name, avatar_url, user_type, company_name, COALESCE(is_verified, false)
+    INTO v_author, v_avatar, v_user_type, v_company, v_verified
+    FROM profiles WHERE id = v_user_id;
+
+  IF v_author IS NULL OR v_author = '' THEN
+    RAISE EXCEPTION 'Please complete your profile before posting. A full name is required.';
+  END IF;
 
   v_slug := generate_blog_slug(p_title);
 
-  INSERT INTO blog_posts (title, slug, category, excerpt, content, author_name, cover_image_url, read_time, featured, status, user_id)
-  VALUES (
-    p_title, v_slug, p_category, p_excerpt, p_content, v_author,
+  INSERT INTO blog_posts (
+    title, slug, category, excerpt, content,
+    author_name, author_avatar_url, author_user_type, author_company, author_is_verified,
+    cover_image_url, read_time, featured, status, user_id
+  ) VALUES (
+    p_title, v_slug, p_category, p_excerpt, p_content,
+    v_author, v_avatar, v_user_type, v_company, v_verified,
     p_cover_image_url, '5 min read', false, 'pending_review', v_user_id
   )
   RETURNING id INTO v_post_id;
@@ -79,7 +109,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 10. Function: user updates their own draft/rejected post
+-- 11. Function: user updates their own draft/rejected post
 CREATE OR REPLACE FUNCTION user_update_blog_post(
   p_post_id UUID,
   p_title TEXT DEFAULT NULL,
@@ -120,7 +150,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 11. Function: user deletes their own draft/rejected post
+-- 12. Function: user deletes their own draft/rejected post
 CREATE OR REPLACE FUNCTION user_delete_blog_post(p_post_id UUID)
 RETURNS VOID AS $$
 DECLARE
@@ -144,7 +174,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 12. Function: user lists their own posts
+-- 13. Function: user lists their own posts
 CREATE OR REPLACE FUNCTION user_list_blog_posts()
 RETURNS TABLE (
   id UUID,
@@ -170,7 +200,11 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 13. Function: admin moderates a post (approve/reject)
+-- ============================================
+-- ADMIN MODERATION FUNCTION
+-- ============================================
+
+-- 14. Function: admin moderates a post (approve/reject)
 CREATE OR REPLACE FUNCTION admin_moderate_blog_post(
   p_post_id UUID,
   p_action TEXT,
@@ -211,15 +245,3 @@ BEGIN
     jsonb_build_object('action', p_action, 'note', COALESCE(p_note, '')));
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
-
--- 14. Create storage bucket for blog images (run in Supabase dashboard if this fails)
--- INSERT INTO storage.buckets (id, name, public) VALUES ('blog-images', 'blog-images', true) ON CONFLICT DO NOTHING;
-
--- 15. Storage policy: authenticated users can upload to blog-images
--- CREATE POLICY "Authenticated users can upload blog images"
---   ON storage.objects FOR INSERT
---   WITH CHECK (bucket_id = 'blog-images' AND auth.role() = 'authenticated');
-
--- CREATE POLICY "Anyone can view blog images"
---   ON storage.objects FOR SELECT
---   USING (bucket_id = 'blog-images');

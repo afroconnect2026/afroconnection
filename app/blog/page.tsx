@@ -7,10 +7,12 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
+  FileText,
   Lightbulb,
   Mail,
   MessageSquare,
   Newspaper,
+  PenSquare,
   Sparkles,
   Star,
   TrendingUp,
@@ -62,9 +64,13 @@ export default function BlogPage() {
   const { t, locale } = useTranslation()
   const [activeCategory, setActiveCategory] = useState('all')
   const [dbStories, setDbStories] = useState<BlogPost[] | null>(null)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   useEffect(() => {
     const supabase = createClient()
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) setIsLoggedIn(true)
+    })
     supabase
       .from('blog_posts')
       .select('id, title, slug, category, excerpt, author_name, read_time, featured, published_at')
@@ -131,6 +137,24 @@ export default function BlogPage() {
           <p className="text-base sm:text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl mx-auto">
             {t('blog.subtitle')}
           </p>
+          {isLoggedIn && (
+            <div className="flex items-center justify-center gap-4 mt-8">
+              <Link
+                href="/blog/create"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 font-bold hover:shadow-lg hover:shadow-gold-500/25 transition-all"
+              >
+                <PenSquare className="w-4 h-4" />
+                {t('blog.writePost')}
+              </Link>
+              <Link
+                href="/blog/my-posts"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-medium hover:bg-white/20 transition-all"
+              >
+                <FileText className="w-4 h-4" />
+                {t('blog.myPosts.title')}
+              </Link>
+            </div>
+          )}
         </motion.div>
       </section>
 
@@ -170,7 +194,7 @@ export default function BlogPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="bg-gradient-to-br from-white/10 to-white/5 border border-white/15 rounded-3xl overflow-hidden hover:border-gold-500/40 transition-all group">
+            <Link href={`/blog/${featured.slug}`} className="block bg-gradient-to-br from-white/10 to-white/5 border border-white/15 rounded-3xl overflow-hidden hover:border-gold-500/40 transition-all group">
               <div className="h-3 bg-gradient-to-r from-gold-500 via-primary-500 to-gold-500" />
               <div className="p-8 sm:p-10">
                 <div className="flex items-center gap-2 mb-4">
@@ -189,12 +213,12 @@ export default function BlogPage() {
                     <span className="w-1 h-1 rounded-full bg-gray-500" />
                     <span>{featured.read_time}</span>
                   </div>
-                  <span className="inline-flex items-center gap-2 text-gold-500 font-semibold text-sm group-hover:text-gold-400 transition-colors cursor-pointer">
+                  <span className="inline-flex items-center gap-2 text-gold-500 font-semibold text-sm group-hover:text-gold-400 transition-colors">
                     {t('blog.readMore')} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
               </div>
-            </div>
+            </Link>
           </motion.div>
         </section>
       )}
@@ -215,42 +239,43 @@ export default function BlogPage() {
                 {filteredStories.map((story, i) => {
                   const Icon = categoryIcons[story.category] || BookOpen
                   return (
-                    <motion.div
-                      key={story.id}
-                      className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-gold-500/40 transition-all"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.08 }}
-                    >
-                      <div className={`h-1.5 bg-gradient-to-r ${
-                        story.category === 'successStories' ? 'from-gold-500 to-gold-600' :
-                        story.category === 'insights' ? 'from-blue-500 to-blue-600' :
-                        story.category === 'tips' ? 'from-primary-500 to-primary-600' :
-                        'from-purple-500 to-purple-600'
-                      }`} />
-                      <div className="p-6">
-                        <div className="flex items-center gap-2 mb-4">
-                          <Icon className="w-4 h-4 text-gold-500" />
-                          <span className="text-gold-500 text-xs font-semibold uppercase tracking-wider">
-                            {t(`blog.categories.${story.category}`)}
-                          </span>
-                        </div>
-                        <h3 className="text-lg font-bold text-white mb-3 group-hover:text-gold-100 transition-colors">
-                          {story.title}
-                        </h3>
-                        <p className="text-sm text-gray-300 mb-4 leading-relaxed">{story.excerpt}</p>
-                        <div className="flex items-center justify-between text-xs text-gray-400 pt-4 border-t border-white/5">
-                          <div className="flex items-center gap-2">
-                            <span>{formatDate(story.published_at, locale)}</span>
-                            <span className="w-1 h-1 rounded-full bg-gray-500" />
-                            <span>{story.read_time}</span>
+                    <Link key={story.id} href={`/blog/${story.slug}`}>
+                      <motion.div
+                        className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-gold-500/40 transition-all h-full"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.08 }}
+                      >
+                        <div className={`h-1.5 bg-gradient-to-r ${
+                          story.category === 'successStories' ? 'from-gold-500 to-gold-600' :
+                          story.category === 'insights' ? 'from-blue-500 to-blue-600' :
+                          story.category === 'tips' ? 'from-primary-500 to-primary-600' :
+                          'from-purple-500 to-purple-600'
+                        }`} />
+                        <div className="p-6">
+                          <div className="flex items-center gap-2 mb-4">
+                            <Icon className="w-4 h-4 text-gold-500" />
+                            <span className="text-gold-500 text-xs font-semibold uppercase tracking-wider">
+                              {t(`blog.categories.${story.category}`)}
+                            </span>
                           </div>
-                          <span className="inline-flex items-center gap-1 text-gold-500 font-medium group-hover:text-gold-400 transition-colors cursor-pointer">
-                            {t('blog.readMore')} <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                          </span>
+                          <h3 className="text-lg font-bold text-white mb-3 group-hover:text-gold-100 transition-colors">
+                            {story.title}
+                          </h3>
+                          <p className="text-sm text-gray-300 mb-4 leading-relaxed">{story.excerpt}</p>
+                          <div className="flex items-center justify-between text-xs text-gray-400 pt-4 border-t border-white/5">
+                            <div className="flex items-center gap-2">
+                              <span>{formatDate(story.published_at, locale)}</span>
+                              <span className="w-1 h-1 rounded-full bg-gray-500" />
+                              <span>{story.read_time}</span>
+                            </div>
+                            <span className="inline-flex items-center gap-1 text-gold-500 font-medium group-hover:text-gold-400 transition-colors">
+                              {t('blog.readMore')} <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
+                      </motion.div>
+                    </Link>
                   )
                 })}
               </motion.div>

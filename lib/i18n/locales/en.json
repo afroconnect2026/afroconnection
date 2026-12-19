@@ -931,6 +931,57 @@
       "submitting": "Submitting...",
       "success": "Your story has been submitted for review!",
       "error": "Failed to submit story. Please try again."
+    },
+    "writePost": "Write a Post",
+    "postNotFound": "Post Not Found",
+    "postNotFoundDesc": "The article you're looking for doesn't exist or has been removed.",
+    "backToBlog": "Back to Blog",
+    "relatedPosts": "Related Posts",
+    "create": {
+      "title": "Write a Post",
+      "subtitle": "Share your experience, insights, or story with the AfroConnect community.",
+      "postTitle": "Title",
+      "postTitlePlaceholder": "Enter your post title...",
+      "coverImage": "Cover Image",
+      "uploadImage": "Click to upload a cover image",
+      "imageHint": "Max 5MB. JPG, PNG or WebP recommended.",
+      "imageTooLarge": "Image must be under 5MB",
+      "imageOnly": "Only image files are allowed",
+      "excerpt": "Summary",
+      "excerptPlaceholder": "A brief summary of your post (shown in listings)...",
+      "content": "Content",
+      "contentPlaceholder": "Write your full article here...",
+      "moderationNotice": "Your post will be reviewed by our team before it appears publicly. Please ensure your content is respectful and follows our community guidelines.",
+      "fillRequired": "Please fill in all required fields",
+      "contentViolation": "Your content contains language that violates our community guidelines. Please revise and try again.",
+      "submitted": "Post submitted for review!",
+      "submit": "Submit for Review",
+      "submitting": "Submitting..."
+    },
+    "edit": {
+      "title": "Edit Post",
+      "subtitle": "Update your post and resubmit for review.",
+      "cannotEdit": "This post cannot be edited in its current status.",
+      "moderationResubmit": "Saving changes will resubmit your post for review.",
+      "updated": "Post updated and resubmitted for review!",
+      "update": "Save & Resubmit",
+      "updating": "Saving..."
+    },
+    "myPosts": {
+      "title": "My Posts",
+      "subtitle": "Manage your blog posts and track their review status.",
+      "noPosts": "No posts yet",
+      "noPostsDesc": "You haven't written any posts yet. Share your story with the community!",
+      "deleteConfirm": "Are you sure you want to delete this post?",
+      "deleted": "Post deleted",
+      "view": "View published post",
+      "rejectionReason": "Rejection reason:",
+      "status": {
+        "draft": "Draft",
+        "pending_review": "Pending Review",
+        "published": "Published",
+        "rejected": "Rejected"
+      }
     }
   },
 

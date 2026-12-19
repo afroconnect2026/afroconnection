@@ -931,6 +931,57 @@
       "submitting": "Soumission en cours...",
       "success": "Votre histoire a été soumise pour examen!",
       "error": "Échec de la soumission de l'histoire. Veuillez réessayer."
+    },
+    "writePost": "Écrire un article",
+    "postNotFound": "Article introuvable",
+    "postNotFoundDesc": "L'article que vous recherchez n'existe pas ou a été supprimé.",
+    "backToBlog": "Retour au blog",
+    "relatedPosts": "Articles similaires",
+    "create": {
+      "title": "Écrire un article",
+      "subtitle": "Partagez votre expérience, vos idées ou votre histoire avec la communauté AfroConnect.",
+      "postTitle": "Titre",
+      "postTitlePlaceholder": "Entrez le titre de votre article...",
+      "coverImage": "Image de couverture",
+      "uploadImage": "Cliquez pour télécharger une image de couverture",
+      "imageHint": "Max 5 Mo. JPG, PNG ou WebP recommandé.",
+      "imageTooLarge": "L'image doit faire moins de 5 Mo",
+      "imageOnly": "Seuls les fichiers image sont autorisés",
+      "excerpt": "Résumé",
+      "excerptPlaceholder": "Un bref résumé de votre article (affiché dans les listes)...",
+      "content": "Contenu",
+      "contentPlaceholder": "Écrivez votre article complet ici...",
+      "moderationNotice": "Votre article sera examiné par notre équipe avant d'être publié. Veuillez vous assurer que votre contenu est respectueux et conforme à nos règles communautaires.",
+      "fillRequired": "Veuillez remplir tous les champs obligatoires",
+      "contentViolation": "Votre contenu contient un langage qui enfreint nos règles communautaires. Veuillez réviser et réessayer.",
+      "submitted": "Article soumis pour examen !",
+      "submit": "Soumettre pour examen",
+      "submitting": "Soumission en cours..."
+    },
+    "edit": {
+      "title": "Modifier l'article",
+      "subtitle": "Mettez à jour votre article et soumettez-le à nouveau pour examen.",
+      "cannotEdit": "Cet article ne peut pas être modifié dans son état actuel.",
+      "moderationResubmit": "L'enregistrement des modifications soumettra votre article à nouveau pour examen.",
+      "updated": "Article mis à jour et soumis à nouveau pour examen !",
+      "update": "Enregistrer et resoumettre",
+      "updating": "Enregistrement..."
+    },
+    "myPosts": {
+      "title": "Mes articles",
+      "subtitle": "Gérez vos articles de blog et suivez leur statut d'examen.",
+      "noPosts": "Aucun article",
+      "noPostsDesc": "Vous n'avez pas encore écrit d'article. Partagez votre histoire avec la communauté !",
+      "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cet article ?",
+      "deleted": "Article supprimé",
+      "view": "Voir l'article publié",
+      "rejectionReason": "Raison du rejet :",
+      "status": {
+        "draft": "Brouillon",
+        "pending_review": "En attente d'examen",
+        "published": "Publié",
+        "rejected": "Rejeté"
+      }
     }
   },
 

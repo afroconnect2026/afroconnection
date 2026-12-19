@@ -4,10 +4,13 @@ import { useEffect, useState, useCallback } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { rpc, describeError } from '@/lib/admin'
 import {
+  AlertTriangle,
   BookOpen,
+  CheckCircle2,
   Edit3,
   Eye,
   Lightbulb,
+  MessageSquare,
   Newspaper,
   Plus,
   RefreshCw,
@@ -16,6 +19,7 @@ import {
   Trash2,
   TrendingUp,
   X,
+  XCircle,
 } from 'lucide-react'
 
 interface BlogPost {
@@ -30,6 +34,8 @@ interface BlogPost {
   read_time: string
   featured: boolean
   status: string
+  user_id?: string | null
+  moderation_note?: string | null
   published_at: string | null
   created_at: string
   updated_at: string
@@ -53,6 +59,8 @@ const statusColors: Record<string, string> = {
   draft: 'bg-yellow-100 text-yellow-800',
   published: 'bg-green-100 text-green-800',
   archived: 'bg-gray-100 text-gray-700',
+  pending_review: 'bg-orange-100 text-orange-800',
+  rejected: 'bg-red-100 text-red-800',
 }
 
 const EMPTY_FORM = {
@@ -78,6 +86,9 @@ export default function AdminBlogPage() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [moderatingId, setModeratingId] = useState<string | null>(null)
+  const [moderationNote, setModerationNote] = useState('')
+  const [moderating, setModerating] = useState(false)
   const supabase = createClient()
 
   const fetchPosts = useCallback(async () => {
@@ -205,6 +216,26 @@ export default function AdminBlogPage() {
     }
   }
 
+  const handleModerate = async (postId: string, action: 'approve' | 'reject') => {
+    setModerating(true)
+    try {
+      await rpc('admin_moderate_blog_post', {
+        p_post_id: postId,
+        p_action: action,
+        p_note: action === 'reject' ? moderationNote.trim() || null : null,
+      })
+      setModeratingId(null)
+      setModerationNote('')
+      fetchPosts()
+    } catch (err: any) {
+      setError(describeError(err))
+    } finally {
+      setModerating(false)
+    }
+  }
+
+  const pendingPosts = posts.filter((p) => p.status === 'pending_review')
+
   const filtered = posts.filter((p) => {
     if (filterStatus !== 'all' && p.status !== filterStatus) return false
     if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false
@@ -256,9 +287,10 @@ export default function AdminBlogPage() {
       )}
 
       {/* Stats Row */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-5 gap-4 mb-6">
         {[
           { label: 'Total Posts', value: posts.length, color: 'text-blue-600' },
+          { label: 'Pending Review', value: pendingPosts.length, color: 'text-orange-600' },
           { label: 'Published', value: posts.filter(p => p.status === 'published').length, color: 'text-green-600' },
           { label: 'Drafts', value: posts.filter(p => p.status === 'draft').length, color: 'text-yellow-600' },
           { label: 'Featured', value: posts.filter(p => p.featured).length, color: 'text-purple-600' },
@@ -269,6 +301,73 @@ export default function AdminBlogPage() {
           </div>
         ))}
       </div>
+
+      {/* Pending Review Section */}
+      {pendingPosts.length > 0 && (
+        <div className="mb-6 bg-orange-50 border border-orange-200 rounded-xl p-5">
+          <div className="flex items-center gap-2 mb-4">
+            <AlertTriangle className="w-5 h-5 text-orange-600" />
+            <h2 className="text-lg font-bold text-orange-800">
+              {pendingPosts.length} Post{pendingPosts.length !== 1 ? 's' : ''} Awaiting Review
+            </h2>
+          </div>
+          <div className="space-y-3">
+            {pendingPosts.map((post) => (
+              <div key={post.id} className="bg-white rounded-lg border border-orange-200 p-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-gray-900">{post.title}</p>
+                    <p className="text-sm text-gray-500 mt-0.5">By {post.author_name} &middot; {new Date(post.created_at).toLocaleDateString()}</p>
+                    <p className="text-sm text-gray-600 mt-1 line-clamp-2">{post.excerpt}</p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      onClick={() => handleModerate(post.id, 'approve')}
+                      disabled={moderating}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 disabled:opacity-50 transition-colors"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      Approve
+                    </button>
+                    {moderatingId === post.id ? (
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={moderationNote}
+                          onChange={(e) => setModerationNote(e.target.value)}
+                          placeholder="Reason for rejection..."
+                          className="px-3 py-2 border border-gray-300 rounded-lg text-sm w-48 focus:outline-none focus:ring-2 focus:ring-red-500"
+                        />
+                        <button
+                          onClick={() => handleModerate(post.id, 'reject')}
+                          disabled={moderating}
+                          className="px-3 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 disabled:opacity-50"
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          onClick={() => { setModeratingId(null); setModerationNote('') }}
+                          className="p-2 text-gray-400 hover:text-gray-600"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setModeratingId(post.id)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200 transition-colors"
+                      >
+                        <XCircle className="w-4 h-4" />
+                        Reject
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex gap-3 mb-6">
@@ -283,7 +382,7 @@ export default function AdminBlogPage() {
           />
         </div>
         <div className="flex gap-2">
-          {['all', 'published', 'draft', 'archived'].map((s) => (
+          {['all', 'pending_review', 'published', 'draft', 'rejected', 'archived'].map((s) => (
             <button
               key={s}
               onClick={() => setFilterStatus(s)}

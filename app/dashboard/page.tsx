@@ -16,6 +16,7 @@ import {
   MessageCircle,
   Briefcase,
   ArrowRight,
+  PenSquare,
   Sparkles,
   Building2,
   Rocket
@@ -136,6 +137,13 @@ export default function DashboardPage() {
       href: '/profile',
       icon: Rocket,
       color: 'from-blue-500 to-blue-600'
+    },
+    {
+      title: t('dashboard.quickActions.writePost.title'),
+      description: t('dashboard.quickActions.writePost.description'),
+      href: '/blog/my-posts',
+      icon: PenSquare,
+      color: 'from-purple-500 to-purple-600'
     },
   ]
 

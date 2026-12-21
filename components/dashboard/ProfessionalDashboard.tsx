@@ -13,6 +13,7 @@ import {
   ToggleRight,
   DollarSign,
   Award,
+  PenSquare,
   Users,
   AlertCircle
 } from 'lucide-react'
@@ -230,6 +231,13 @@ export default function ProfessionalDashboard({ user, profile }: ProfessionalDas
       href: '/profile',
       icon: Award,
       color: 'from-purple-500 to-purple-600'
+    },
+    {
+      title: 'Write a Post',
+      description: 'Share your expertise on the blog',
+      href: '/blog/my-posts',
+      icon: PenSquare,
+      color: 'from-indigo-500 to-indigo-600'
     }
   ]
 

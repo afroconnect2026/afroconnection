@@ -10,6 +10,7 @@ import {
   Target,
   TrendingUp,
   FileText,
+  PenSquare,
   UserPlus,
   Rocket,
   AlertCircle
@@ -249,6 +250,13 @@ export default function EntrepreneurDashboard({ user, profile }: EntrepreneurDas
       href: '/explore?type=professional',
       icon: UserPlus,
       color: 'from-purple-500 to-purple-600'
+    },
+    {
+      title: 'Write a Post',
+      description: 'Share achievements and insights on the blog',
+      href: '/blog/my-posts',
+      icon: PenSquare,
+      color: 'from-indigo-500 to-indigo-600'
     }
   ]
 

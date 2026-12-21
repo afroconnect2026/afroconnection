@@ -12,6 +12,7 @@ import {
   Briefcase,
   Users,
   Search,
+  PenSquare,
   AlertCircle
 } from 'lucide-react'
 import StatCard from './StatCard'
@@ -240,6 +241,13 @@ export default function CompanyDashboard({ user, profile }: CompanyDashboardProp
       href: '/opportunities/create',
       icon: Handshake,
       color: 'from-purple-500 to-purple-600'
+    },
+    {
+      title: 'Write a Post',
+      description: 'Share company news and updates on the blog',
+      href: '/blog/my-posts',
+      icon: PenSquare,
+      color: 'from-indigo-500 to-indigo-600'
     }
   ]
 

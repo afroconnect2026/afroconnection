@@ -353,6 +353,10 @@
       "completeProfile": {
         "title": "Complete Profile",
         "description": "Add more details to improve your visibility"
+      },
+      "writePost": {
+        "title": "Write a Post",
+        "description": "Share achievements and insights on the blog"
       }
     },
     "recentActivity": "Recent Activity",

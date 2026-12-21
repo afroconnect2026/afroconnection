@@ -15,6 +15,7 @@ import {
   Filter,
   Award,
   DollarSign,
+  PenSquare,
   AlertCircle
 } from 'lucide-react'
 import StatCard from './StatCard'
@@ -293,6 +294,13 @@ export default function InvestorDashboard({ user, profile }: InvestorDashboardPr
       href: '/settings/verification',
       icon: Award,
       color: 'from-purple-500 to-purple-600'
+    },
+    {
+      title: 'Write a Post',
+      description: 'Share insights and achievements on the blog',
+      href: '/blog/my-posts',
+      icon: PenSquare,
+      color: 'from-indigo-500 to-indigo-600'
     }
   ]
 

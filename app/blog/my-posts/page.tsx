@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
+  AlertCircle,
+  BadgeCheck,
   BookOpen,
   CheckCircle2,
   ChevronRight,
@@ -50,6 +52,8 @@ export default function MyPostsPage() {
 
   const [posts, setPosts] = useState<UserPost[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
+  const [isVerified, setIsVerified] = useState(true)
 
   useEffect(() => {
     const load = async () => {
@@ -60,9 +64,21 @@ export default function MyPostsPage() {
       }
 
       const { data, error } = await supabase.rpc('user_list_blog_posts')
-      if (!error && data) {
+      if (error) {
+        // Previously swallowed: members saw an empty list instead of a problem.
+        console.error('Failed to load posts:', error.message)
+        setLoadError(true)
+      } else if (data) {
         setPosts(data as UserPost[])
       }
+
+      const { data: p } = await supabase
+        .from('profiles')
+        .select('is_verified')
+        .eq('id', user.id)
+        .maybeSingle()
+      setIsVerified(Boolean(p?.is_verified))
+
       setLoading(false)
     }
     load()
@@ -125,6 +141,38 @@ export default function MyPostsPage() {
           </Link>
         </div>
       </section>
+
+      {/* Could not reach the server: say so rather than show an empty list */}
+      {loadError && (
+        <section className="px-4 sm:px-6 lg:px-8 pb-6">
+          <div className="max-w-4xl mx-auto bg-red-500/10 border border-red-500/20 rounded-2xl p-4 flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-red-300 font-semibold text-sm">{t('blog.myPosts.loadFailed')}</p>
+              <p className="text-red-200/70 text-sm mt-0.5">{t('blog.myPosts.loadFailedDesc')}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Verification is required to publish, so say it before they write */}
+      {!loadError && !isVerified && (
+        <section className="px-4 sm:px-6 lg:px-8 pb-6">
+          <div className="max-w-4xl mx-auto bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4 flex items-start gap-3">
+            <BadgeCheck className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="text-blue-300 font-semibold text-sm">{t('blog.myPosts.verifyRequired')}</p>
+              <p className="text-blue-200/70 text-sm mt-0.5">{t('blog.myPosts.verifyRequiredDesc')}</p>
+            </div>
+            <Link
+              href="/settings/verification"
+              className="shrink-0 px-4 py-2 rounded-lg bg-blue-500/20 text-blue-200 text-sm font-semibold hover:bg-blue-500/30 transition-colors"
+            >
+              {t('blog.myPosts.verifyCta')}
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Posts List */}
       <section className="px-4 sm:px-6 lg:px-8 pb-20">

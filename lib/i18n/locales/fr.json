@@ -982,6 +982,11 @@
       "updating": "Enregistrement..."
     },
     "myPosts": {
+      "loadFailed": "Impossible de charger vos articles",
+      "loadFailedDesc": "Une erreur s'est produite lors de la connexion au serveur. Veuillez actualiser la page et réessayer.",
+      "verifyRequired": "Vérification requise pour publier",
+      "verifyRequiredDesc": "Seuls les membres vérifiés peuvent publier sur le blog, afin que les lecteurs sachent exactement qui écrit. C'est gratuit et cela ne prend que quelques minutes.",
+      "verifyCta": "Se faire vérifier",
       "title": "Mes articles",
       "subtitle": "Gérez vos articles de blog et suivez leur statut d'examen.",
       "noPosts": "Aucun article",

@@ -982,6 +982,11 @@
       "updating": "Saving..."
     },
     "myPosts": {
+      "loadFailed": "We could not load your posts",
+      "loadFailedDesc": "Something went wrong reaching the server. Please refresh the page and try again.",
+      "verifyRequired": "Verification required to publish",
+      "verifyRequiredDesc": "Only verified members can publish on the blog, so readers know exactly who is writing. It is free and takes a few minutes.",
+      "verifyCta": "Get verified",
       "title": "My Posts",
       "subtitle": "Manage your blog posts and track their review status.",
       "noPosts": "No posts yet",

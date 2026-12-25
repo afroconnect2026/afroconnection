@@ -5,16 +5,19 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
+  AlertCircle,
   ArrowLeft,
   BadgeCheck,
   Building2,
   ChevronRight,
+  Clock,
   Eye,
   Image as ImageIcon,
   Loader2,
   Send,
   Shield,
   User,
+  UserCircle,
   X,
 } from 'lucide-react'
 import PublicNav from '@/components/marketing/PublicNav'
@@ -60,6 +63,10 @@ export default function CreateBlogPost() {
   // cover does not leave an orphan behind in the bucket.
   const uploadedPathRef = useRef<string | null>(null)
 
+  // Why a member cannot post yet, or null once they can.
+  type Gate = 'loadFailed' | 'incompleteProfile' | 'unverified' | 'verificationPending'
+  const [gate, setGate] = useState<Gate | null>(null)
+
   useEffect(() => {
     const load = async () => {
       const { data: { user } } = await supabase.auth.getUser()
@@ -69,19 +76,42 @@ export default function CreateBlogPost() {
       }
       setUserId(user.id)
 
-      const { data: p } = await supabase
+      const { data: p, error } = await supabase
         .from('profiles')
         .select('full_name, avatar_url, user_type, company_name, is_verified')
         .eq('id', user.id)
-        .single()
+        .maybeSingle()
+
+      // A failed lookup is not an incomplete profile. Telling a member with a
+      // complete profile to go and complete it sends them in a circle.
+      if (error) {
+        console.error('Profile lookup failed:', error.message)
+        setGate('loadFailed')
+        setLoading(false)
+        return
+      }
 
       if (p) setProfile(p as UserProfile)
 
-      if (!p?.full_name) {
-        toast.error(locale === 'fr'
-          ? 'Veuillez compléter votre profil avant de publier.'
-          : 'Please complete your profile before posting.')
-        router.push('/profile')
+      if (!p || !p.full_name || !p.full_name.trim()) {
+        setGate('incompleteProfile')
+        setLoading(false)
+        return
+      }
+
+      if (!p.is_verified) {
+        // Distinguish 'never asked' from 'waiting on us', so the page can tell
+        // the member whether there is anything left for them to do.
+        const { data: request } = await supabase
+          .from('verification_requests')
+          .select('status')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle()
+
+        setGate(request?.status === 'pending' ? 'verificationPending' : 'unverified')
+        setLoading(false)
         return
       }
 
@@ -159,6 +189,82 @@ export default function CreateBlogPost() {
         <div className="flex items-center justify-center h-[60vh]">
           <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-gold-500" />
         </div>
+        <PublicFooter />
+      </div>
+    )
+  }
+
+  if (gate) {
+    const fr = locale === 'fr'
+    const copy = {
+      loadFailed: {
+        icon: AlertCircle,
+        tone: 'text-red-400 bg-red-500/10 border-red-500/20',
+        title: fr ? 'Impossible de charger votre profil' : 'We could not load your profile',
+        body: fr
+          ? "Un probleme technique nous empeche de verifier votre compte. Veuillez reessayer dans un instant."
+          : 'A technical problem stopped us from checking your account. Please try again in a moment.',
+        action: null,
+      },
+      incompleteProfile: {
+        icon: UserCircle,
+        tone: 'text-gold-400 bg-gold-500/10 border-gold-500/20',
+        title: fr ? 'Completez votre profil' : 'Complete your profile',
+        body: fr
+          ? "Votre nom complet apparait sur chaque article que vous publiez. Ajoutez-le a votre profil pour continuer."
+          : 'Your full name appears on every article you publish. Add it to your profile to continue.',
+        action: { href: '/profile', label: fr ? 'Aller a mon profil' : 'Go to my profile' },
+      },
+      unverified: {
+        icon: BadgeCheck,
+        tone: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+        title: fr ? 'Verification requise' : 'Verification required',
+        body: fr
+          ? "Seuls les membres verifies peuvent publier sur le blog. La verification confirme votre identite, afin que les lecteurs sachent exactement qui ecrit. Elle est gratuite et ne prend que quelques minutes."
+          : 'Only verified members can publish on the blog. Verification confirms who you are, so readers know exactly who is writing. It is free and takes a few minutes.',
+        action: { href: '/settings/verification', label: fr ? 'Demander la verification' : 'Request verification' },
+      },
+      verificationPending: {
+        icon: Clock,
+        tone: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20',
+        title: fr ? 'Verification en cours' : 'Verification in review',
+        body: fr
+          ? "Votre demande de verification est en cours d'examen. Des qu'elle sera approuvee, vous pourrez publier des articles ici."
+          : 'Your verification request is being reviewed. As soon as it is approved you will be able to publish articles here.',
+        action: { href: '/settings/verification', label: fr ? 'Voir ma demande' : 'View my request' },
+      },
+    }[gate]
+
+    const GateIcon = copy.icon
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-navy-900 via-navy-800 to-primary-900">
+        <PublicNav />
+        <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-lg mx-auto text-center">
+            <div className={`w-16 h-16 rounded-2xl border flex items-center justify-center mx-auto mb-6 ${copy.tone}`}>
+              <GateIcon className="w-8 h-8" />
+            </div>
+            <h1 className="text-2xl font-display font-bold text-white mb-3">{copy.title}</h1>
+            <p className="text-gray-400 leading-relaxed mb-8">{copy.body}</p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              {copy.action && (
+                <Link
+                  href={copy.action.href}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 font-bold hover:shadow-lg hover:shadow-gold-500/25 transition-all"
+                >
+                  {copy.action.label}
+                </Link>
+              )}
+              <Link
+                href="/blog"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-gray-300 hover:bg-white/5 transition-colors"
+              >
+                {fr ? 'Retour au blog' : 'Back to the blog'}
+              </Link>
+            </div>
+          </div>
+        </section>
         <PublicFooter />
       </div>
     )

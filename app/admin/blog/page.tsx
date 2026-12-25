@@ -21,6 +21,7 @@ import {
   TrendingUp,
   User,
   X,
+  BadgeCheck,
   Loader2,
   Image as ImageIcon,
   XCircle,
@@ -39,6 +40,7 @@ interface BlogPost {
   featured: boolean
   status: string
   user_id?: string | null
+  author_avatar_url?: string | null
   author_user_type?: string | null
   author_company?: string | null
   author_is_verified?: boolean
@@ -99,6 +101,7 @@ export default function AdminBlogPage() {
   const [refreshing, setRefreshing] = useState(false)
   const [search, setSearch] = useState('')
   const [filterStatus, setFilterStatus] = useState<string>('all')
+  const [filterSource, setFilterSource] = useState<'all' | 'member' | 'team'>('all')
   const [showEditor, setShowEditor] = useState(false)
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null)
   const [form, setForm] = useState(EMPTY_FORM)
@@ -303,8 +306,12 @@ export default function AdminBlogPage() {
 
   const pendingPosts = posts.filter((p) => p.status === 'pending_review')
 
+  const memberPosts = posts.filter((p) => p.user_id)
+
   const filtered = posts.filter((p) => {
     if (filterStatus !== 'all' && p.status !== filterStatus) return false
+    if (filterSource === 'member' && !p.user_id) return false
+    if (filterSource === 'team' && p.user_id) return false
     if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false
     return true
   })
@@ -353,13 +360,38 @@ export default function AdminBlogPage() {
         </div>
       )}
 
+      {/* The two ways a post reaches the blog */}
+      <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+          <div className="flex items-center gap-2 mb-1">
+            <User className="w-4 h-4 text-indigo-600" />
+            <p className="font-semibold text-indigo-900 text-sm">Member submissions</p>
+          </div>
+          <p className="text-indigo-800 text-xs leading-relaxed">
+            Members write from their account at <span className="font-mono">/blog/my-posts</span>. A post
+            arrives here as <span className="font-medium">Pending Review</span> carrying the author's real
+            name, role, company and verified status. It stays private until you approve it.
+          </p>
+        </div>
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div className="flex items-center gap-2 mb-1">
+            <BookOpen className="w-4 h-4 text-amber-600" />
+            <p className="font-semibold text-amber-900 text-sm">AfroConnect Team posts</p>
+          </div>
+          <p className="text-amber-800 text-xs leading-relaxed">
+            Use <span className="font-medium">New Post</span> above. These publish under the
+            AfroConnect Team byline, skip review, and accept HTML in the content field.
+          </p>
+        </div>
+      </div>
+
       {/* Stats Row */}
       <div className="grid grid-cols-5 gap-4 mb-6">
         {[
           { label: 'Total Posts', value: posts.length, color: 'text-blue-600' },
           { label: 'Pending Review', value: pendingPosts.length, color: 'text-orange-600' },
           { label: 'Published', value: posts.filter(p => p.status === 'published').length, color: 'text-green-600' },
-          { label: 'Drafts', value: posts.filter(p => p.status === 'draft').length, color: 'text-yellow-600' },
+          { label: 'Member Posts', value: memberPosts.length, color: 'text-indigo-600' },
           { label: 'Featured', value: posts.filter(p => p.featured).length, color: 'text-purple-600' },
         ].map((stat) => (
           <div key={stat.label} className="bg-white rounded-xl border border-gray-200 p-4 text-center">
@@ -482,6 +514,30 @@ export default function AdminBlogPage() {
         </div>
       </div>
 
+      {/* Who wrote it: members post through their account, the team posts here */}
+      <div className="flex items-center gap-2 mb-6">
+        <span className="text-sm text-gray-500 mr-1">Author:</span>
+        {([
+          { key: 'all', label: 'Everyone', count: posts.length },
+          { key: 'member', label: 'Member submissions', count: memberPosts.length },
+          { key: 'team', label: 'AfroConnect Team', count: posts.length - memberPosts.length },
+        ] as const).map((o) => (
+          <button
+            key={o.key}
+            onClick={() => setFilterSource(o.key)}
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              filterSource === o.key
+                ? 'bg-indigo-100 text-indigo-700'
+                : 'bg-white border border-gray-300 text-gray-600 hover:bg-gray-50'
+            }`}
+          >
+            {o.key === 'member' && <User className="w-3.5 h-3.5" />}
+            {o.label}
+            <span className="text-xs opacity-70">{o.count}</span>
+          </button>
+        ))}
+      </div>
+
       {/* Posts Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {filtered.length === 0 ? (
@@ -497,6 +553,7 @@ export default function AdminBlogPage() {
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
                 <th className="text-left px-6 py-3 font-semibold text-gray-600">Post</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Author</th>
                 <th className="text-left px-4 py-3 font-semibold text-gray-600">Category</th>
                 <th className="text-left px-4 py-3 font-semibold text-gray-600">Status</th>
                 <th className="text-left px-4 py-3 font-semibold text-gray-600">Date</th>
@@ -511,11 +568,59 @@ export default function AdminBlogPage() {
                     <td className="px-6 py-4">
                       <div className="flex items-start gap-3">
                         {post.featured && <Star className="w-4 h-4 text-yellow-500 mt-1 shrink-0 fill-yellow-500" />}
-                        <div>
+                        {post.cover_image_url ? (
+                          <img
+                            src={post.cover_image_url}
+                            alt=""
+                            className="w-14 h-10 rounded object-cover border border-gray-200 shrink-0"
+                          />
+                        ) : (
+                          <div className="w-14 h-10 rounded bg-gray-100 border border-gray-200 flex items-center justify-center shrink-0" title="No cover image">
+                            <ImageIcon className="w-4 h-4 text-gray-300" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
                           <p className="font-medium text-gray-900 line-clamp-1">{post.title}</p>
                           <p className="text-gray-400 text-xs mt-0.5 line-clamp-1">{post.excerpt}</p>
+                          {post.status === 'rejected' && post.moderation_note && (
+                            <p className="text-red-600 text-xs mt-1 line-clamp-1" title={post.moderation_note}>
+                              Rejected: {post.moderation_note}
+                            </p>
+                          )}
                         </div>
                       </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      {post.user_id ? (
+                        <div className="flex items-center gap-2">
+                          {post.author_avatar_url ? (
+                            <img src={post.author_avatar_url} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />
+                          ) : (
+                            <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold shrink-0">
+                              {post.author_name.charAt(0).toUpperCase()}
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="text-gray-900 font-medium line-clamp-1 flex items-center gap-1">
+                              {post.author_name}
+                              {post.author_is_verified && (
+                                <BadgeCheck className="w-3.5 h-3.5 text-blue-500 shrink-0" aria-label="Verified member" />
+                              )}
+                            </p>
+                            <p className="text-gray-400 text-xs line-clamp-1">
+                              {post.author_company || post.author_user_type || 'Member'}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-amber-400 flex items-center justify-center text-white text-xs font-bold shrink-0">A</div>
+                          <div className="min-w-0">
+                            <p className="text-gray-900 font-medium line-clamp-1">AfroConnect Team</p>
+                            <p className="text-gray-400 text-xs">Official</p>
+                          </div>
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-4">
                       <span className="inline-flex items-center gap-1.5 text-gray-600">

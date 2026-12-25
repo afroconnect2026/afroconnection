@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { rpc, describeError } from '@/lib/admin'
+import { uploadCoverImage, removeCoverImage, COVER_ACCEPT_ATTR } from '@/lib/blogImage'
 import {
   AlertTriangle,
   BookOpen,
@@ -20,6 +21,8 @@ import {
   TrendingUp,
   User,
   X,
+  Loader2,
+  Image as ImageIcon,
   XCircle,
 } from 'lucide-react'
 
@@ -67,12 +70,23 @@ const statusColors: Record<string, string> = {
   rejected: 'bg-red-100 text-red-800',
 }
 
+const UPLOAD_ERRORS: Record<string, string> = {
+  notSignedIn: 'Please sign in again before uploading an image.',
+  tooLarge: 'Image must be under 5MB.',
+  unsupportedType: 'Use a JPG, PNG, WebP or GIF image.',
+  heic: "iPhone HEIC photos aren't supported. Save the photo as JPG first.",
+  bucketMissing: "Image storage isn't set up yet. Create the 'public-uploads' bucket.",
+  notAllowed: "You don't have permission to upload images.",
+  failed: 'Image upload failed. Please try again.',
+}
+
 const EMPTY_FORM = {
   title: '',
   category: 'successStories',
   excerpt: '',
   content: '',
   author_name: 'AfroConnect Team',
+  cover_image_url: '' as string,
   read_time: '5 min read',
   featured: false,
   status: 'draft',
@@ -90,6 +104,49 @@ export default function AdminBlogPage() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
+  // Path uploaded during this editing session, so replacing the image does not
+  // orphan the previous file. A cover already saved on the post is left alone.
+  const uploadedPathRef = useRef<string | null>(null)
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      setSaveError(UPLOAD_ERRORS.notSignedIn)
+      return
+    }
+
+    setSaving(false)
+    setSaveError(null)
+    setUploading(true)
+
+    const previousPath = uploadedPathRef.current
+    const result = await uploadCoverImage(supabase, user.id, file)
+
+    if (!result.ok) {
+      if (result.detail) console.error('Cover upload failed:', result.detail)
+      setSaveError(UPLOAD_ERRORS[result.code] || UPLOAD_ERRORS.failed)
+      setUploading(false)
+      return
+    }
+
+    uploadedPathRef.current = result.path
+    setForm((prev) => ({ ...prev, cover_image_url: result.url }))
+    setUploading(false)
+    if (previousPath) removeCoverImage(supabase, previousPath)
+  }
+
+  const handleCoverRemove = () => {
+    const path = uploadedPathRef.current
+    uploadedPathRef.current = null
+    setForm((prev) => ({ ...prev, cover_image_url: '' }))
+    if (path) removeCoverImage(supabase, path)
+  }
+
   const [moderatingId, setModeratingId] = useState<string | null>(null)
   const [moderationNote, setModerationNote] = useState('')
   const [moderating, setModerating] = useState(false)
@@ -115,6 +172,7 @@ export default function AdminBlogPage() {
 
   const openCreate = () => {
     setEditingPost(null)
+    uploadedPathRef.current = null
     setForm(EMPTY_FORM)
     setSaveError(null)
     setShowEditor(true)
@@ -127,12 +185,14 @@ export default function AdminBlogPage() {
       const full = data?.[0]
       if (full) {
         setEditingPost(full)
+        uploadedPathRef.current = null
         setForm({
           title: full.title,
           category: full.category,
           excerpt: full.excerpt,
           content: full.content || '',
           author_name: full.author_name,
+          cover_image_url: full.cover_image_url || '',
           read_time: full.read_time,
           featured: full.featured,
           status: full.status,
@@ -160,6 +220,7 @@ export default function AdminBlogPage() {
           p_excerpt: form.excerpt,
           p_content: form.content,
           p_author_name: form.author_name,
+          p_cover_image_url: form.cover_image_url.trim(),
           p_read_time: form.read_time,
           p_featured: form.featured,
           p_status: form.status,
@@ -171,11 +232,13 @@ export default function AdminBlogPage() {
           p_excerpt: form.excerpt,
           p_content: form.content,
           p_author_name: form.author_name,
+          p_cover_image_url: form.cover_image_url.trim(),
           p_read_time: form.read_time,
           p_featured: form.featured,
           p_status: form.status,
         })
       }
+      uploadedPathRef.current = null
       setShowEditor(false)
       fetchPosts()
     } catch (err: any) {
@@ -596,6 +659,46 @@ export default function AdminBlogPage() {
                     className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
+              </div>
+
+              {/* Cover Image */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Cover Image</label>
+                {form.cover_image_url ? (
+                  <div className="relative rounded-lg overflow-hidden border border-gray-300">
+                    <img src={form.cover_image_url} alt="Cover" className="w-full h-44 object-cover" />
+                    <button
+                      type="button"
+                      onClick={handleCoverRemove}
+                      className="absolute top-2 right-2 p-1.5 bg-black/60 rounded-full text-white hover:bg-black/80"
+                      aria-label="Remove cover image"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <label className="flex items-center justify-center gap-2 px-4 py-6 rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-blue-500 hover:text-blue-600 cursor-pointer transition-colors">
+                    {uploading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span className="text-sm">Uploading...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ImageIcon className="w-4 h-4" />
+                        <span className="text-sm">Click to upload a cover image</span>
+                      </>
+                    )}
+                    <input
+                      type="file"
+                      accept={COVER_ACCEPT_ATTR}
+                      onChange={handleCoverUpload}
+                      className="hidden"
+                      disabled={uploading}
+                    />
+                  </label>
+                )}
+                <p className="text-xs text-gray-500 mt-1">Max 5MB. JPG, PNG, WebP or GIF.</p>
               </div>
 
               {/* Excerpt */}

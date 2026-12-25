@@ -949,7 +949,16 @@
       "postTitlePlaceholder": "Entrez le titre de votre article...",
       "coverImage": "Image de couverture",
       "uploadImage": "Cliquez pour télécharger une image de couverture",
-      "imageHint": "Max 5 Mo. JPG, PNG ou WebP recommandé.",
+      "imageHint": "Max 5 Mo. JPG, PNG, WebP ou GIF.",
+      "upload": {
+        "notSignedIn": "Veuillez vous reconnecter avant de t\u00e9l\u00e9verser une image.",
+        "tooLarge": "L'image doit faire moins de 5 Mo.",
+        "unsupportedType": "Utilisez une image JPG, PNG, WebP ou GIF.",
+        "heic": "Les photos HEIC de l'iPhone ne sont pas prises en charge. Dans R\u00e9glages \u203a Appareil photo \u203a Formats, choisissez \u00ab Le plus compatible \u00bb, ou enregistrez d'abord la photo en JPG.",
+        "bucketMissing": "Le stockage des images n'est pas encore configur\u00e9 pour ce site. Veuillez contacter un administrateur.",
+        "notAllowed": "Vous n'avez pas l'autorisation de t\u00e9l\u00e9verser des images. Essayez de vous d\u00e9connecter puis de vous reconnecter.",
+        "failed": "\u00c9chec du t\u00e9l\u00e9versement de l'image. Veuillez r\u00e9essayer."
+      },
       "imageTooLarge": "L'image doit faire moins de 5 Mo",
       "imageOnly": "Seuls les fichiers image sont autorisés",
       "excerpt": "Résumé",

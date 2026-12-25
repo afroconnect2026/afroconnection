@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -22,6 +22,7 @@ import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import { screenPost } from '@/lib/moderation'
+import { uploadCoverImage, removeCoverImage, COVER_ACCEPT_ATTR } from '@/lib/blogImage'
 import toast from 'react-hot-toast'
 
 interface UserProfile {
@@ -55,6 +56,9 @@ export default function CreateBlogPost() {
   const [excerpt, setExcerpt] = useState('')
   const [content, setContent] = useState('')
   const [coverUrl, setCoverUrl] = useState<string | null>(null)
+  // Path of the file uploaded in this session, so replacing or clearing the
+  // cover does not leave an orphan behind in the bucket.
+  const uploadedPathRef = useRef<string | null>(null)
 
   useEffect(() => {
     const load = async () => {
@@ -88,36 +92,32 @@ export default function CreateBlogPost() {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
+    // Reset the input so picking the same file again still fires a change event.
+    e.target.value = ''
     if (!file) return
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error(t('blog.create.imageTooLarge') as string)
-      return
-    }
-    if (!file.type.startsWith('image/')) {
-      toast.error(t('blog.create.imageOnly') as string)
-      return
-    }
 
     setUploading(true)
-    const ext = file.name.split('.').pop()
-    const path = `blog/${userId}/${Date.now()}.${ext}`
+    const previousPath = uploadedPathRef.current
+    const result = await uploadCoverImage(supabase, userId, file)
 
-    const { error } = await supabase.storage
-      .from('public-uploads')
-      .upload(path, file)
-
-    if (error) {
-      toast.error(error.message)
+    if (!result.ok) {
+      if (result.detail) console.error('Cover upload failed:', result.detail)
+      toast.error(t(`blog.create.upload.${result.code}`) as string)
       setUploading(false)
       return
     }
 
-    const { data: { publicUrl } } = supabase.storage
-      .from('public-uploads')
-      .getPublicUrl(path)
-
-    setCoverUrl(publicUrl)
+    uploadedPathRef.current = result.path
+    setCoverUrl(result.url)
     setUploading(false)
+    if (previousPath) removeCoverImage(supabase, previousPath)
+  }
+
+  const handleRemoveImage = () => {
+    const path = uploadedPathRef.current
+    uploadedPathRef.current = null
+    setCoverUrl(null)
+    if (path) removeCoverImage(supabase, path)
   }
 
   const handleSubmit = async () => {
@@ -283,7 +283,7 @@ export default function CreateBlogPost() {
                 <div className="relative rounded-xl overflow-hidden mb-2">
                   <img src={coverUrl} alt="Cover" className="w-full h-48 object-cover" />
                   <button
-                    onClick={() => setCoverUrl(null)}
+                    onClick={handleRemoveImage}
                     className="absolute top-2 right-2 p-1.5 bg-black/60 rounded-full text-white hover:bg-black/80"
                   >
                     <X className="w-4 h-4" />
@@ -301,7 +301,7 @@ export default function CreateBlogPost() {
                   )}
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={COVER_ACCEPT_ATTR}
                     onChange={handleImageUpload}
                     className="hidden"
                     disabled={uploading}

@@ -949,7 +949,16 @@
       "postTitlePlaceholder": "Enter your post title...",
       "coverImage": "Cover Image",
       "uploadImage": "Click to upload a cover image",
-      "imageHint": "Max 5MB. JPG, PNG or WebP recommended.",
+      "imageHint": "Max 5MB. JPG, PNG, WebP or GIF.",
+      "upload": {
+        "notSignedIn": "Please sign in again before uploading an image.",
+        "tooLarge": "Image must be under 5MB.",
+        "unsupportedType": "Use a JPG, PNG, WebP or GIF image.",
+        "heic": "iPhone HEIC photos aren't supported. In Settings \u203a Camera \u203a Formats choose \u201cMost Compatible\u201d, or save the photo as JPG first.",
+        "bucketMissing": "Image storage isn't set up for this site yet. Please contact an administrator.",
+        "notAllowed": "You don't have permission to upload images. Try signing out and back in.",
+        "failed": "Image upload failed. Please try again."
+      },
       "imageTooLarge": "Image must be under 5MB",
       "imageOnly": "Only image files are allowed",
       "excerpt": "Summary",

@@ -39,6 +39,7 @@ const statusConfig: Record<string, { icon: typeof Clock; color: string; bg: stri
   draft: { icon: Edit3, color: 'text-gray-400', bg: 'bg-gray-500/10 border-gray-500/20' },
   pending_review: { icon: Clock, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
   published: { icon: CheckCircle2, color: 'text-green-400', bg: 'bg-green-500/10 border-green-500/20' },
+  archived: { icon: BookOpen, color: 'text-gray-500', bg: 'bg-gray-600/10 border-gray-600/20' },
   rejected: { icon: XCircle, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
 }
 

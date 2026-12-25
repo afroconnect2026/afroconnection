@@ -18,6 +18,7 @@ import {
   Star,
   Trash2,
   TrendingUp,
+  User,
   X,
   XCircle,
 } from 'lucide-react'
@@ -35,6 +36,9 @@ interface BlogPost {
   featured: boolean
   status: string
   user_id?: string | null
+  author_user_type?: string | null
+  author_company?: string | null
+  author_is_verified?: boolean
   moderation_note?: string | null
   published_at: string | null
   created_at: string
@@ -316,8 +320,25 @@ export default function AdminBlogPage() {
               <div key={post.id} className="bg-white rounded-lg border border-orange-200 p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900">{post.title}</p>
-                    <p className="text-sm text-gray-500 mt-0.5">By {post.author_name} &middot; {new Date(post.created_at).toLocaleDateString()}</p>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p className="font-semibold text-gray-900">{post.title}</p>
+                      {post.user_id ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-medium">
+                          <User className="w-3 h-3" />
+                          Member submission
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">
+                          AfroConnect Team
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-gray-500 mt-0.5">
+                      By {post.author_name}
+                      {post.author_user_type && ` · ${post.author_user_type}`}
+                      {post.author_company && ` · ${post.author_company}`}
+                      {' · '}{new Date(post.created_at).toLocaleDateString()}
+                    </p>
                     <p className="text-sm text-gray-600 mt-1 line-clamp-2">{post.excerpt}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -392,7 +413,7 @@ export default function AdminBlogPage() {
                   : 'bg-white border border-gray-300 text-gray-600 hover:bg-gray-50'
               }`}
             >
-              {s.charAt(0).toUpperCase() + s.slice(1)}
+              {s.replace('_', ' ').replace(/^./, (c) => c.toUpperCase())}
             </button>
           ))}
         </div>
@@ -440,8 +461,8 @@ export default function AdminBlogPage() {
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${statusColors[post.status]}`}>
-                        {post.status}
+                      <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${statusColors[post.status] || 'bg-gray-100 text-gray-700'}`}>
+                        {post.status.replace('_', ' ')}
                       </span>
                     </td>
                     <td className="px-4 py-4 text-gray-500">
@@ -546,7 +567,9 @@ export default function AdminBlogPage() {
                     className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="draft">Draft</option>
+                    <option value="pending_review">Pending Review</option>
                     <option value="published">Published</option>
+                    <option value="rejected">Rejected</option>
                     <option value="archived">Archived</option>
                   </select>
                 </div>

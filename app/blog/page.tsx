@@ -22,6 +22,7 @@ import PublicNav from '@/components/marketing/PublicNav'
 import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
+import { isExternalUrlSafe } from '@/lib/security/safeUrl'
 
 interface BlogPost {
   id: string
@@ -276,12 +277,12 @@ export default function BlogPage() {
                         transition={{ delay: i * 0.08 }}
                       >
                         {/* Cover Image (if present) */}
-                        {story.cover_image_url && (
+                        {isExternalUrlSafe(story.cover_image_url) && (
                           <div className="h-40 overflow-hidden">
-                            <img src={story.cover_image_url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            <img src={story.cover_image_url!} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                           </div>
                         )}
-                        {!story.cover_image_url && (
+                        {!isExternalUrlSafe(story.cover_image_url) && (
                           <div className={`h-1.5 bg-gradient-to-r ${
                             story.category === 'successStories' ? 'from-gold-500 to-gold-600' :
                             story.category === 'insights' ? 'from-blue-500 to-blue-600' :

@@ -24,6 +24,7 @@ import PublicNav from '@/components/marketing/PublicNav'
 import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
+import { isExternalUrlSafe } from '@/lib/security/safeUrl'
 import toast from 'react-hot-toast'
 
 interface BlogPost {
@@ -58,6 +59,14 @@ const userTypeLabels: Record<string, { en: string; fr: string }> = {
   professional: { en: 'Professional', fr: 'Professionnel' },
   company: { en: 'Company', fr: 'Entreprise' },
 }
+
+const PROSE_CLASSES = `prose prose-invert prose-lg max-w-none
+  prose-headings:text-white prose-headings:font-display
+  prose-p:text-gray-300 prose-p:leading-relaxed
+  prose-a:text-gold-500 prose-a:no-underline hover:prose-a:text-gold-400
+  prose-strong:text-white
+  prose-li:text-gray-300
+  prose-blockquote:border-gold-500 prose-blockquote:text-gray-300`
 
 function formatDate(dateStr: string, locale: string) {
   return new Date(dateStr).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', {
@@ -287,10 +296,10 @@ export default function BlogDetailPage() {
           </div>
 
           {/* Cover Image */}
-          {post.cover_image_url && (
+          {isExternalUrlSafe(post.cover_image_url) && (
             <div className="mb-10 rounded-2xl overflow-hidden">
               <img
-                src={post.cover_image_url}
+                src={post.cover_image_url!}
                 alt={post.title}
                 className="w-full h-auto max-h-[500px] object-cover"
               />
@@ -302,17 +311,25 @@ export default function BlogDetailPage() {
             {post.excerpt}
           </p>
 
-          {/* Content */}
-          <div
-            className="prose prose-invert prose-lg max-w-none
-              prose-headings:text-white prose-headings:font-display
-              prose-p:text-gray-300 prose-p:leading-relaxed
-              prose-a:text-gold-500 prose-a:no-underline hover:prose-a:text-gold-400
-              prose-strong:text-white
-              prose-li:text-gray-300
-              prose-blockquote:border-gold-500 prose-blockquote:text-gray-300"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          {/* Content. Member-submitted posts render as text — rendering them as
+              HTML would let an approved post run scripts for every reader.
+              Official posts come from the admin editor, which authors HTML. */}
+          {isAdminPost ? (
+            <div
+              className={PROSE_CLASSES}
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+          ) : (
+            <div className={PROSE_CLASSES}>
+              {post.content
+                .split(/\n{2,}/)
+                .map((para) => para.trim())
+                .filter(Boolean)
+                .map((para, i) => (
+                  <p key={i} className="whitespace-pre-line">{para}</p>
+                ))}
+            </div>
+          )}
 
           {/* Author Bio Card (for user posts) */}
           {!isAdminPost && (
@@ -335,7 +352,7 @@ export default function BlogDetailPage() {
                   </p>
                   <div className="flex items-center gap-2">
                     <span className="text-white font-bold text-lg">{post.author_name}</span>
-                    {post.author_is_verified && <BadgeCheck className="w-4.5 h-4.5 text-blue-400" />}
+                    {post.author_is_verified && <BadgeCheck className="w-5 h-5 text-blue-400" />}
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-400 mt-1">
                     {authorTypeLabel && <span>{authorTypeLabel}</span>}

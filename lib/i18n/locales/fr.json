@@ -985,7 +985,8 @@
         "draft": "Brouillon",
         "pending_review": "En attente d'examen",
         "published": "Publié",
-        "rejected": "Rejeté"
+        "rejected": "Rejeté",
+        "archived": "Archivé"
       }
     }
   },

@@ -21,6 +21,7 @@ import PublicNav from '@/components/marketing/PublicNav'
 import PublicFooter from '@/components/marketing/PublicFooter'
 import { useTranslation } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
+import { screenPost } from '@/lib/moderation'
 import toast from 'react-hot-toast'
 
 interface UserProfile {
@@ -29,16 +30,6 @@ interface UserProfile {
   user_type: string | null
   company_name: string | null
   is_verified: boolean
-}
-
-const FORBIDDEN_WORDS = [
-  'kill', 'murder', 'rape', 'porn', 'sex', 'nude', 'naked', 'violence',
-  'terrorist', 'bomb', 'drugs', 'cocaine', 'heroin', 'meth',
-]
-
-function containsForbiddenContent(text: string): boolean {
-  const lower = text.toLowerCase()
-  return FORBIDDEN_WORDS.some((w) => lower.includes(w))
 }
 
 const userTypeLabels: Record<string, { en: string; fr: string }> = {
@@ -135,7 +126,7 @@ export default function CreateBlogPost() {
       return
     }
 
-    if (containsForbiddenContent(title) || containsForbiddenContent(excerpt) || containsForbiddenContent(content)) {
+    if (screenPost({ title, excerpt, content })) {
       toast.error(t('blog.create.contentViolation') as string)
       return
     }

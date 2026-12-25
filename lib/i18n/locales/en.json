@@ -985,7 +985,8 @@
         "draft": "Draft",
         "pending_review": "Pending Review",
         "published": "Published",
-        "rejected": "Rejected"
+        "rejected": "Rejected",
+        "archived": "Archived"
       }
     }
   },

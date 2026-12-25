@@ -123,6 +123,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       }
     }
 
+    // Some entries are string arrays (feature/benefit bullet lists). Callers cast
+    // and guard with Array.isArray, so pass those through instead of the key.
+    if (Array.isArray(value)) {
+      return value as any
+    }
+
     if (typeof value !== 'string') {
       console.warn(`Translation key ${key} does not point to a string`)
       return key

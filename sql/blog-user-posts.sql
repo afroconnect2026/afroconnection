@@ -84,9 +84,13 @@ BEGIN
   END IF;
 
   -- Get full author profile for identity display
-  SELECT full_name, avatar_url, user_type, company_name, COALESCE(is_verified, false)
+  -- company_name belongs to company_profiles, not profiles.
+  SELECT p.full_name, p.avatar_url, p.user_type, cp.company_name,
+         COALESCE(p.is_verified, false)
     INTO v_author, v_avatar, v_user_type, v_company, v_verified
-    FROM profiles WHERE id = v_user_id;
+    FROM profiles p
+    LEFT JOIN company_profiles cp ON cp.user_id = p.id
+    WHERE p.id = v_user_id;
 
   IF v_author IS NULL OR v_author = '' THEN
     RAISE EXCEPTION 'Please complete your profile before posting. A full name is required.';

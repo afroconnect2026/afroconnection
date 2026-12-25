@@ -74,11 +74,22 @@ export default function EditBlogPost() {
 
       const { data: p } = await supabase
         .from('profiles')
-        .select('full_name, avatar_url, user_type, company_name, is_verified')
+        .select('full_name, avatar_url, user_type, is_verified')
         .eq('id', user.id)
         .single()
 
-      if (p) setProfile(p as UserProfile)
+      // A company's name lives on company_profiles, not profiles.
+      let companyName: string | null = null
+      if (p?.user_type === 'company') {
+        const { data: cp } = await supabase
+          .from('company_profiles')
+          .select('company_name')
+          .eq('user_id', user.id)
+          .maybeSingle()
+        companyName = cp?.company_name || null
+      }
+
+      if (p) setProfile({ ...(p as any), company_name: companyName } as UserProfile)
 
       const { data, error } = await supabase
         .from('blog_posts')

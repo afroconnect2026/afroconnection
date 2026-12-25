@@ -78,7 +78,7 @@ export default function CreateBlogPost() {
 
       const { data: p, error } = await supabase
         .from('profiles')
-        .select('full_name, avatar_url, user_type, company_name, is_verified')
+        .select('full_name, avatar_url, user_type, is_verified')
         .eq('id', user.id)
         .maybeSingle()
 
@@ -91,7 +91,20 @@ export default function CreateBlogPost() {
         return
       }
 
-      if (p) setProfile(p as UserProfile)
+      // A company's name lives on company_profiles, not profiles. Fetched
+      // separately so a missing or empty company profile cannot break the
+      // page the way selecting a non-existent column did.
+      let companyName: string | null = null
+      if (p?.user_type === 'company') {
+        const { data: cp } = await supabase
+          .from('company_profiles')
+          .select('company_name')
+          .eq('user_id', user.id)
+          .maybeSingle()
+        companyName = cp?.company_name || null
+      }
+
+      if (p) setProfile({ ...(p as any), company_name: companyName } as UserProfile)
 
       if (!p || !p.full_name || !p.full_name.trim()) {
         setGate('incompleteProfile')

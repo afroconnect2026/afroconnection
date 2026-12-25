@@ -34,9 +34,14 @@ BEGIN
     RAISE EXCEPTION 'Authentication required';
   END IF;
 
-  SELECT full_name, avatar_url, user_type, company_name, COALESCE(is_verified, false)
+  -- company_name is a column of company_profiles, not profiles. Selecting it
+  -- from profiles raised 42703 and made every member post fail.
+  SELECT p.full_name, p.avatar_url, p.user_type, cp.company_name,
+         COALESCE(p.is_verified, false)
     INTO v_author, v_avatar, v_user_type, v_company, v_verified
-    FROM profiles WHERE id = v_user_id;
+    FROM profiles p
+    LEFT JOIN company_profiles cp ON cp.user_id = p.id
+    WHERE p.id = v_user_id;
 
   IF v_author IS NULL OR v_author = '' THEN
     RAISE EXCEPTION 'Please complete your profile before posting. A full name is required.';
@@ -89,9 +94,14 @@ BEGIN
     RAISE EXCEPTION 'Authentication required';
   END IF;
 
-  SELECT full_name, avatar_url, user_type, company_name, COALESCE(is_verified, false)
+  -- company_name is a column of company_profiles, not profiles. Selecting it
+  -- from profiles raised 42703 and made every member post fail.
+  SELECT p.full_name, p.avatar_url, p.user_type, cp.company_name,
+         COALESCE(p.is_verified, false)
     INTO v_author, v_avatar, v_user_type, v_company, v_verified
-    FROM profiles WHERE id = v_user_id;
+    FROM profiles p
+    LEFT JOIN company_profiles cp ON cp.user_id = p.id
+    WHERE p.id = v_user_id;
 
   IF NOT v_verified THEN
     RAISE EXCEPTION 'Only verified members can publish on the blog. Please request verification first.';
